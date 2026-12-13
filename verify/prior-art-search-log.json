@@ -1,0 +1,2225 @@
+{
+  "target_key": "arxiv:2612.15764",
+  "target_source": "Alexander Karpov and Daniel Karabekyan, 'A Proof of the Kelly-Qi Conjecture on the Range of Borda's Rule', arXiv:2612.15764v1 (Dec 2026), Section 11 Concluding Remarks (p. 18), line 610",
+  "audit_started_utc": "2026-12-13T12:48:00Z",
+  "audit_completed_utc": "2026-12-13T13:15:02.440676+00:00",
+  "palomar_registry_snapshot": {
+    "revision": 2642,
+    "total_results": 2691,
+    "total_projects": 1994,
+    "relevant_hits": 0
+  },
+  "summary_counts": {
+    "total_logged_queries": 261,
+    "http_200_count": 222,
+    "http_202_dblp_empty_body_count": 12,
+    "http_404_count": 1,
+    "http_429_rate_limited_count": 26,
+    "prior_art_blocking_hits": 0
+  },
+  "hidden_ai_detection_scan": {
+    "pdfs_pymupdf_span_checked": [
+      {
+        "file": "arXiv:1712.09629v1 (Kelly 2017)",
+        "pages": 11,
+        "tiny_spans": 0,
+        "white_spans": 0,
+        "offpage_spans": 0,
+        "suspicious_prompts": 0
+      },
+      {
+        "file": "arXiv:1507.03520v1 (Kelly & Qi 2015)",
+        "pages": 20,
+        "tiny_spans": 0,
+        "white_spans": 0,
+        "offpage_spans": 0,
+        "suspicious_prompts": 0
+      },
+      {
+        "file": "arXiv:1804.02990v2 (Kelly & Qi 2018/2019)",
+        "pages": 16,
+        "tiny_spans": 0,
+        "white_spans": 0,
+        "offpage_spans": 0,
+        "suspicious_prompts": 0
+      },
+      {
+        "file": "arXiv:2209.08856v1 (Boehmer, Bredereck & Peters 2022/2026)",
+        "pages": 47,
+        "tiny_spans": 0,
+        "white_spans": 0,
+        "offpage_spans": 0,
+        "suspicious_prompts": 0
+      },
+      {
+        "file": "arXiv:2507.17981v1 (Kizilkaya & Kempe 2025)",
+        "pages": 22,
+        "tiny_spans": 0,
+        "white_spans": 0,
+        "offpage_spans": 0,
+        "suspicious_prompts": 0
+      },
+      {
+        "file": "arXiv:2210.05769v3 (Rofin, ..., Karabekyan et al. 2022)",
+        "pages": 17,
+        "tiny_spans": 0,
+        "white_spans": 0,
+        "offpage_spans": 0,
+        "suspicious_prompts": 0
+      },
+      {
+        "file": "arXiv:math/9807043v1 (Mubayi, Will & West 1998/2001)",
+        "pages": 5,
+        "tiny_spans": 0,
+        "white_spans": 0,
+        "offpage_spans": 0,
+        "suspicious_prompts": 0
+      }
+    ],
+    "canary_regex_hits": [],
+    "invisible_unicode_hits": [],
+    "planted_ai_traps_found": 0
+  },
+  "rate_limited_or_degraded_endpoints": [
+    {
+      "source": "openalex-cites/search",
+      "http": 429,
+      "mitigation": "Direct DOI lookups W2301263786 and W2974756465 returned HTTP 200; citation lists verified via Semantic Scholar Graph API (DOI:10.1007/s00355-015-0948-6, 6 citations, HTTP 200) and Crossref/DataCite/arXiv."
+    },
+    {
+      "source": "semanticscholar-arxiv-followup",
+      "http": 429,
+      "mitigation": "Primary papers 1712.09629, 1507.03520, 1804.02990, 2209.08856, 2612.15764 downloaded and read directly from arXiv PDFs/TeX."
+    },
+    {
+      "source": "exa-mcporter",
+      "http": 429,
+      "mitigation": "Free MCP quota exhausted; cross-covered via Jina Reader, GitHub REST API, GitLab REST API, HexagonMath sitemap, Zenodo, DataCite, OSF, Crossref, and arXiv."
+    },
+    {
+      "source": "codeberg-api",
+      "http": 429,
+      "mitigation": "Global Codeberg search throttled; logged honestly as incomplete coverage."
+    },
+    {
+      "source": "dblp-api",
+      "http": 202,
+      "mitigation": "DBLP search API returned HTTP 202 queued/empty body; all CS/computational social choice venues (AAMAS, IJCAI, AAAI, EC, Theory and Decision, AIJ) covered via Crossref, arXiv, and GitHub."
+    }
+  ],
+  "queries": [
+    {
+      "source": "baseline-cache-arxiv",
+      "query": "all:\"k-approval\" AND all:\"weak order\"",
+      "url": "http://export.arxiv.org/api/query?search_query=all%3A%22k-approval%22%20AND%20all%3A%22weak%20order%22&start=0&max_results=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "baseline-cache-arxiv",
+      "query": "all:\"k-approval\" AND all:\"range\"",
+      "url": "http://export.arxiv.org/api/query?search_query=all%3A%22k-approval%22%20AND%20all%3A%22range%22&start=0&max_results=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "baseline-cache-arxiv",
+      "query": "all:\"positional scoring\" AND all:\"weak order\" AND all:\"range\"",
+      "url": "http://export.arxiv.org/api/query?search_query=all%3A%22positional%20scoring%22%20AND%20all%3A%22weak%20order%22%20AND%20all%3A%22range%22&start=0&max_results=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "baseline-cache-arxiv",
+      "query": "au:Saari AND all:\"scoring\" AND all:\"weak order\"",
+      "url": "http://export.arxiv.org/api/query?search_query=au%3ASaari%20AND%20all%3A%22scoring%22%20AND%20all%3A%22weak%20order%22&start=0&max_results=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "baseline-cache-arxiv",
+      "query": "au:Fishburn AND all:\"approval\" AND all:\"weak order\"",
+      "url": "http://export.arxiv.org/api/query?search_query=au%3AFishburn%20AND%20all%3A%22approval%22%20AND%20all%3A%22weak%20order%22&start=0&max_results=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "baseline-cache-arxiv",
+      "query": "au:Moulin AND all:\"scoring\" AND all:\"range\"",
+      "url": "http://export.arxiv.org/api/query?search_query=au%3AMoulin%20AND%20all%3A%22scoring%22%20AND%20all%3A%22range%22&start=0&max_results=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "baseline-cache-crossref",
+      "query": "\"k-approval\" \"weak order\" range",
+      "url": "https://api.crossref.org/works?query=%22k-approval%22%20%22weak%20order%22%20range&rows=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 8,
+      "total_indexed_matches": 962668
+    },
+    {
+      "source": "baseline-cache-crossref",
+      "query": "\"scoring rule\" \"range\" electorate \"weak order\"",
+      "url": "https://api.crossref.org/works?query=%22scoring%20rule%22%20%22range%22%20electorate%20%22weak%20order%22&rows=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 8,
+      "total_indexed_matches": 1137617
+    },
+    {
+      "source": "baseline-cache-crossref",
+      "query": "Saari \"positional\" \"weak orders\" \"fixed number of voters\"",
+      "url": "https://api.crossref.org/works?query=Saari%20%22positional%22%20%22weak%20orders%22%20%22fixed%20number%20of%20voters%22&rows=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 8,
+      "total_indexed_matches": 740883
+    },
+    {
+      "source": "baseline-cache-crossref",
+      "query": "Moulin \"k-approval\" \"weak order\" range",
+      "url": "https://api.crossref.org/works?query=Moulin%20%22k-approval%22%20%22weak%20order%22%20range&rows=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 8,
+      "total_indexed_matches": 974876
+    },
+    {
+      "source": "baseline-cache-crossref",
+      "query": "Fishburn \"k-approval\" \"weak order\"",
+      "url": "https://api.crossref.org/works?query=Fishburn%20%22k-approval%22%20%22weak%20order%22&rows=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 8,
+      "total_indexed_matches": 655950
+    },
+    {
+      "source": "baseline-cache-crossref",
+      "query": "Kelly Qi \"Borda\" \"scoring rules\" range",
+      "url": "https://api.crossref.org/works?query=Kelly%20Qi%20%22Borda%22%20%22scoring%20rules%22%20range&rows=8",
+      "http": 200,
+      "timestamp": "2026-12-12T18:35:48.551259+00:00",
+      "hits_count": 8,
+      "total_indexed_matches": 1463807
+    },
+    {
+      "source": "arxiv-eprint",
+      "query": "1712.09629",
+      "url": "https://arxiv.org/e-print/1712.09629",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:32.066059+00:00",
+      "hits_count": 1,
+      "bytes": 9002
+    },
+    {
+      "source": "arxiv-pdf",
+      "query": "1712.09629",
+      "url": "https://arxiv.org/pdf/1712.09629.pdf",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:33.396504+00:00",
+      "hits_count": 1,
+      "bytes": 120322
+    },
+    {
+      "source": "arxiv-eprint",
+      "query": "1507.03520",
+      "url": "https://arxiv.org/e-print/1507.03520",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:35.346341+00:00",
+      "hits_count": 1,
+      "bytes": 10158
+    },
+    {
+      "source": "arxiv-pdf",
+      "query": "1507.03520",
+      "url": "https://arxiv.org/pdf/1507.03520.pdf",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:37.028714+00:00",
+      "hits_count": 1,
+      "bytes": 142959
+    },
+    {
+      "source": "arxiv-eprint",
+      "query": "2507.17981",
+      "url": "https://arxiv.org/e-print/2507.17981",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:39.072861+00:00",
+      "hits_count": 1,
+      "bytes": 29299
+    },
+    {
+      "source": "arxiv-pdf",
+      "query": "2507.17981",
+      "url": "https://arxiv.org/pdf/2507.17981.pdf",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:40.675902+00:00",
+      "hits_count": 1,
+      "bytes": 488215
+    },
+    {
+      "source": "arxiv-api",
+      "label": "boehmer_peters_scoring",
+      "query": "au:Boehmer AND au:Peters AND all:\"scoring\"",
+      "url": "https://export.arxiv.org/api/query?search_query=au%3ABoehmer%20AND%20au%3APeters%20AND%20all%3A%22scoring%22&start=0&max_results=30",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:42.797168+00:00",
+      "hits_count": 2
+    },
+    {
+      "source": "arxiv-api",
+      "label": "rank_agg_scoring_rules",
+      "query": "ti:\"Rank aggregation using scoring rules\"",
+      "url": "https://export.arxiv.org/api/query?search_query=ti%3A%22Rank%20aggregation%20using%20scoring%20rules%22&start=0&max_results=30",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:44.373933+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "arxiv-api",
+      "label": "karpov_all",
+      "query": "au:Karpov AND (cat:econ.TH OR cat:cs.GT OR cat:math.CO)",
+      "url": "https://export.arxiv.org/api/query?search_query=au%3AKarpov%20AND%20%28cat%3Aecon.TH%20OR%20cat%3Acs.GT%20OR%20cat%3Amath.CO%29&start=0&max_results=30",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:45.832165+00:00",
+      "hits_count": 13
+    },
+    {
+      "source": "arxiv-api",
+      "label": "karabekyan_all",
+      "query": "au:Karabekyan",
+      "url": "https://export.arxiv.org/api/query?search_query=au%3AKarabekyan&start=0&max_results=30",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:47.839988+00:00",
+      "hits_count": 7
+    },
+    {
+      "source": "arxiv-api",
+      "label": "kelly_qi",
+      "query": "au:Kelly AND au:Qi",
+      "url": "https://export.arxiv.org/api/query?search_query=au%3AKelly%20AND%20au%3AQi&start=0&max_results=30",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:49.334325+00:00",
+      "hits_count": 30
+    },
+    {
+      "source": "arxiv-api",
+      "label": "kelly_social_choice",
+      "query": "au:\"Kelly\" AND all:\"social choice\" AND all:\"range\"",
+      "url": "https://export.arxiv.org/api/query?search_query=au%3A%22Kelly%22%20AND%20all%3A%22social%20choice%22%20AND%20all%3A%22range%22&start=0&max_results=30",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:51.597208+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "arxiv-api",
+      "label": "2612_15764",
+      "query": "id:2612.15764",
+      "url": "https://export.arxiv.org/api/query?search_query=id%3A2612.15764&start=0&max_results=30",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:53.500581+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "arxiv-eprint",
+      "query": "2209.08856",
+      "url": "https://arxiv.org/e-print/2209.08856",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:54.899612+00:00",
+      "hits_count": 1,
+      "bytes": 55976
+    },
+    {
+      "source": "arxiv-pdf",
+      "query": "2209.08856",
+      "url": "https://arxiv.org/pdf/2209.08856.pdf",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:56.279229+00:00",
+      "hits_count": 1,
+      "bytes": 733195
+    },
+    {
+      "source": "crossref-doi",
+      "query": "10.1007/s00355-015-0948-6",
+      "url": "https://api.crossref.org/works/10.1007/s00355-015-0948-6",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:58.355396+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-doi",
+      "query": "10.1016/j.mathsocsci.2019.08.003",
+      "url": "https://api.crossref.org/works/10.1016/j.mathsocsci.2019.08.003",
+      "http": 200,
+      "timestamp": "2026-12-13T12:51:59.574932+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-doi",
+      "query": "10.1007/s11238-025-10120-5",
+      "url": "https://api.crossref.org/works/10.1007/s11238-025-10120-5",
+      "http": 200,
+      "timestamp": "2026-12-13T12:52:00.778988+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-doi",
+      "query": "10.1016/0022-0531(89)90037-9",
+      "url": "https://api.crossref.org/works/10.1016/0022-0531%2889%2990037-9",
+      "http": 200,
+      "timestamp": "2026-12-13T12:52:02.025038+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "arxiv-pdf",
+      "query": "1804.02990",
+      "url": "https://arxiv.org/pdf/1804.02990.pdf",
+      "http": 200,
+      "timestamp": "2026-12-13T12:53:41.023589+00:00",
+      "hits_count": 1,
+      "bytes": 164571
+    },
+    {
+      "source": "arxiv-pdf",
+      "query": "2210.05769",
+      "url": "https://arxiv.org/pdf/2210.05769.pdf",
+      "http": 200,
+      "timestamp": "2026-12-13T12:53:43.072720+00:00",
+      "hits_count": 1,
+      "bytes": 1660421
+    },
+    {
+      "source": "palomar-recent",
+      "query": "recent.json",
+      "url": "https://data.palomar-registry.org/recent.json",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:35.458688+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "palomar-api",
+      "query": "2612.15764",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=2612.15764",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:37.325464+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "palomar-api",
+      "query": "Karpov",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=Karpov",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:38.578160+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "palomar-api",
+      "query": "Karabekyan",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=Karabekyan",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:39.835787+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "palomar-api",
+      "query": "Kelly",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=Kelly",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:41.093648+00:00",
+      "hits_count": 9
+    },
+    {
+      "source": "palomar-api",
+      "query": "Borda",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=Borda",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:42.333993+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "palomar-api",
+      "query": "k-approval",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=k-approval",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:43.583083+00:00",
+      "hits_count": 2
+    },
+    {
+      "source": "palomar-api",
+      "query": "k_approval",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=k_approval",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:45.043304+00:00",
+      "hits_count": 2
+    },
+    {
+      "source": "palomar-api",
+      "query": "kApproval",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=kApproval",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:46.296911+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "palomar-api",
+      "query": "plurality",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=plurality",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:47.548725+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "palomar-api",
+      "query": "veto",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=veto",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:48.792431+00:00",
+      "hits_count": 2
+    },
+    {
+      "source": "palomar-api",
+      "query": "scoring rule",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=scoring%20rule",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:50.048372+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "palomar-api",
+      "query": "scoring rules",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=scoring%20rules",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:51.656193+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "palomar-api",
+      "query": "positional scoring",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=positional%20scoring",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:52.901025+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "palomar-api",
+      "query": "social choice",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=social%20choice",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:54.169358+00:00",
+      "hits_count": 3
+    },
+    {
+      "source": "palomar-api",
+      "query": "weak order",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=weak%20order",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:55.926756+00:00",
+      "hits_count": 17
+    },
+    {
+      "source": "palomar-api",
+      "query": "indifference",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=indifference",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:57.175564+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "palomar-api",
+      "query": "Debord",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=Debord",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:58.414475+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "palomar-api",
+      "query": "McGarvey",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=McGarvey",
+      "http": 200,
+      "timestamp": "2026-12-13T12:55:59.679179+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "palomar-api",
+      "query": "Gale Ryser",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=Gale%20Ryser",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:00.969769+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "github-fc-commits",
+      "query": "latest 10 commits",
+      "url": "gh://repos/google-deepmind/formal-conjectures/commits?per_page=10",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:02.713564+00:00",
+      "hits_count": 10
+    },
+    {
+      "source": "github-fc-issues-prs",
+      "query": "repo:google-deepmind/formal-conjectures 2612.15764",
+      "url": "gh://search/issues?q=repo%3Agoogle-deepmind%2Fformal-conjectures+2612.15764&per_page=20",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:04.419908+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-fc-issues-prs",
+      "query": "repo:google-deepmind/formal-conjectures Borda",
+      "url": "gh://search/issues?q=repo%3Agoogle-deepmind%2Fformal-conjectures+Borda&per_page=20",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:06.453455+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-fc-issues-prs",
+      "query": "repo:google-deepmind/formal-conjectures Karpov",
+      "url": "gh://search/issues?q=repo%3Agoogle-deepmind%2Fformal-conjectures+Karpov&per_page=20",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:08.134077+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "github-fc-issues-prs",
+      "query": "repo:google-deepmind/formal-conjectures Kelly",
+      "url": "gh://search/issues?q=repo%3Agoogle-deepmind%2Fformal-conjectures+Kelly&per_page=20",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:10.402101+00:00",
+      "hits_count": 14
+    },
+    {
+      "source": "github-fc-issues-prs",
+      "query": "repo:google-deepmind/formal-conjectures approval voting",
+      "url": "gh://search/issues?q=repo%3Agoogle-deepmind%2Fformal-conjectures+approval+voting&per_page=20",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:12.504916+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-fc-issues-prs",
+      "query": "repo:google-deepmind/formal-conjectures scoring rule",
+      "url": "gh://search/issues?q=repo%3Agoogle-deepmind%2Fformal-conjectures+scoring+rule&per_page=20",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:14.489021+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-fc-issues-prs",
+      "query": "repo:google-deepmind/formal-conjectures plurality",
+      "url": "gh://search/issues?q=repo%3Agoogle-deepmind%2Fformal-conjectures+plurality&per_page=20",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:16.181947+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-fc-code",
+      "query": "repo:google-deepmind/formal-conjectures Borda",
+      "url": "gh://search/code?q=repo%3Agoogle-deepmind%2Fformal-conjectures+Borda&per_page=20",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:18.840872+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-fc-code",
+      "query": "repo:google-deepmind/formal-conjectures approval",
+      "url": "gh://search/code?q=repo%3Agoogle-deepmind%2Fformal-conjectures+approval&per_page=20",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:21.995902+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-fc-code",
+      "query": "repo:google-deepmind/formal-conjectures 2612.15764",
+      "url": "gh://search/code?q=repo%3Agoogle-deepmind%2Fformal-conjectures+2612.15764&per_page=20",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:25.144754+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:lefttosolve2/open-math-agents Borda",
+      "url": "gh://search/issues?q=repo%3Alefttosolve2%2Fopen-math-agents+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:27.165176+00:00",
+      "hits_count": 2
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:lefttosolve2/open-math-agents 2612.15764",
+      "url": "gh://search/issues?q=repo%3Alefttosolve2%2Fopen-math-agents+2612.15764&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:29.267524+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:lefttosolve2/open-math-agents Karpov",
+      "url": "gh://search/issues?q=repo%3Alefttosolve2%2Fopen-math-agents+Karpov&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:30.966940+00:00",
+      "hits_count": 3
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:lefttosolve2/open-math-agents k-approval",
+      "url": "gh://search/issues?q=repo%3Alefttosolve2%2Fopen-math-agents+k-approval&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:33.817170+00:00",
+      "hits_count": 82
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:lefttosolve2/open-math-agents scoring rule",
+      "url": "gh://search/issues?q=repo%3Alefttosolve2%2Fopen-math-agents+scoring+rule&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:35.920428+00:00",
+      "hits_count": 36
+    },
+    {
+      "source": "github-agent-code",
+      "query": "repo:lefttosolve2/open-math-agents Borda",
+      "url": "gh://search/code?q=repo%3Alefttosolve2%2Fopen-math-agents+Borda&per_page=15",
+      "http": 429,
+      "timestamp": "2026-12-13T12:56:39.651263+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:oneski/left-to-solve-dossiers Borda",
+      "url": "gh://search/issues?q=repo%3Aoneski%2Fleft-to-solve-dossiers+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:41.691103+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:oneski/left-to-solve-dossiers 2612.15764",
+      "url": "gh://search/issues?q=repo%3Aoneski%2Fleft-to-solve-dossiers+2612.15764&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:43.825083+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:oneski/left-to-solve-dossiers Karpov",
+      "url": "gh://search/issues?q=repo%3Aoneski%2Fleft-to-solve-dossiers+Karpov&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:45.516863+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:oneski/left-to-solve-dossiers k-approval",
+      "url": "gh://search/issues?q=repo%3Aoneski%2Fleft-to-solve-dossiers+k-approval&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:47.160745+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:oneski/left-to-solve-dossiers scoring rule",
+      "url": "gh://search/issues?q=repo%3Aoneski%2Fleft-to-solve-dossiers+scoring+rule&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:48.875339+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-code",
+      "query": "repo:oneski/left-to-solve-dossiers Borda",
+      "url": "gh://search/code?q=repo%3Aoneski%2Fleft-to-solve-dossiers+Borda&per_page=15",
+      "http": 429,
+      "timestamp": "2026-12-13T12:56:51.873880+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:TheJustinSunPrize/awards Borda",
+      "url": "gh://search/issues?q=repo%3ATheJustinSunPrize%2Fawards+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:53.437220+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:TheJustinSunPrize/awards 2612.15764",
+      "url": "gh://search/issues?q=repo%3ATheJustinSunPrize%2Fawards+2612.15764&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:55.131697+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:TheJustinSunPrize/awards Karpov",
+      "url": "gh://search/issues?q=repo%3ATheJustinSunPrize%2Fawards+Karpov&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:56:56.865512+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:TheJustinSunPrize/awards k-approval",
+      "url": "gh://search/issues?q=repo%3ATheJustinSunPrize%2Fawards+k-approval&per_page=15",
+      "http": 429,
+      "timestamp": "2026-12-13T12:56:58.630798+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:TheJustinSunPrize/awards scoring rule",
+      "url": "gh://search/issues?q=repo%3ATheJustinSunPrize%2Fawards+scoring+rule&per_page=15",
+      "http": 429,
+      "timestamp": "2026-12-13T12:57:00.190685+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "github-agent-code",
+      "query": "repo:TheJustinSunPrize/awards Borda",
+      "url": "gh://search/code?q=repo%3ATheJustinSunPrize%2Fawards+Borda&per_page=15",
+      "http": 429,
+      "timestamp": "2026-12-13T12:57:02.723967+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:conjectures-io/conjectures-contribution Borda",
+      "url": "gh://search/issues?q=repo%3Aconjectures-io%2Fconjectures-contribution+Borda&per_page=15",
+      "http": 429,
+      "timestamp": "2026-12-13T12:57:04.340282+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:conjectures-io/conjectures-contribution 2612.15764",
+      "url": "gh://search/issues?q=repo%3Aconjectures-io%2Fconjectures-contribution+2612.15764&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:05.900259+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:conjectures-io/conjectures-contribution Karpov",
+      "url": "gh://search/issues?q=repo%3Aconjectures-io%2Fconjectures-contribution+Karpov&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:07.614578+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:conjectures-io/conjectures-contribution k-approval",
+      "url": "gh://search/issues?q=repo%3Aconjectures-io%2Fconjectures-contribution+k-approval&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:09.378982+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:conjectures-io/conjectures-contribution scoring rule",
+      "url": "gh://search/issues?q=repo%3Aconjectures-io%2Fconjectures-contribution+scoring+rule&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:11.153808+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-code",
+      "query": "repo:conjectures-io/conjectures-contribution Borda",
+      "url": "gh://search/code?q=repo%3Aconjectures-io%2Fconjectures-contribution+Borda&per_page=15",
+      "http": 429,
+      "timestamp": "2026-12-13T12:57:14.165792+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:openai/math Borda",
+      "url": "gh://search/issues?q=repo%3Aopenai%2Fmath+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:15.723628+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:openai/math 2612.15764",
+      "url": "gh://search/issues?q=repo%3Aopenai%2Fmath+2612.15764&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:17.455799+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:openai/math Karpov",
+      "url": "gh://search/issues?q=repo%3Aopenai%2Fmath+Karpov&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:19.209869+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:openai/math k-approval",
+      "url": "gh://search/issues?q=repo%3Aopenai%2Fmath+k-approval&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:21.187380+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-issues",
+      "query": "repo:openai/math scoring rule",
+      "url": "gh://search/issues?q=repo%3Aopenai%2Fmath+scoring+rule&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:22.898709+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-agent-code",
+      "query": "repo:openai/math Borda",
+      "url": "gh://search/code?q=repo%3Aopenai%2Fmath+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:25.660222+00:00",
+      "hits_count": 2
+    },
+    {
+      "source": "github-repositories",
+      "query": "2612.15764",
+      "url": "gh://search/repositories?q=2612.15764&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:27.887008+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-issues",
+      "query": "2612.15764",
+      "url": "gh://search/issues?q=2612.15764&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:29.610364+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-repositories",
+      "query": "Karpov Karabekyan",
+      "url": "gh://search/repositories?q=Karpov+Karabekyan&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:31.363687+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-issues",
+      "query": "Karpov Karabekyan",
+      "url": "gh://search/issues?q=Karpov+Karabekyan&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:33.150536+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-repositories",
+      "query": "Kelly Qi Borda",
+      "url": "gh://search/repositories?q=Kelly+Qi+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:34.895586+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-issues",
+      "query": "Kelly Qi Borda",
+      "url": "gh://search/issues?q=Kelly+Qi+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:36.672247+00:00",
+      "hits_count": 3
+    },
+    {
+      "source": "github-repositories",
+      "query": "range of Borda",
+      "url": "gh://search/repositories?q=range+of+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:40.027814+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-issues",
+      "query": "range of Borda",
+      "url": "gh://search/issues?q=range+of+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:41.784969+00:00",
+      "hits_count": 2567
+    },
+    {
+      "source": "github-repositories",
+      "query": "k-approval range",
+      "url": "gh://search/repositories?q=k-approval+range&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:44.742304+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-issues",
+      "query": "k-approval range",
+      "url": "gh://search/issues?q=k-approval+range&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:46.512057+00:00",
+      "hits_count": 1496
+    },
+    {
+      "source": "github-repositories",
+      "query": "k-approval weak order",
+      "url": "gh://search/repositories?q=k-approval+weak+order&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:48.827732+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-issues",
+      "query": "k-approval weak order",
+      "url": "gh://search/issues?q=k-approval+weak+order&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:50.706620+00:00",
+      "hits_count": 406
+    },
+    {
+      "source": "github-repositories",
+      "query": "scoring rules weak order range",
+      "url": "gh://search/repositories?q=scoring+rules+weak+order+range&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:53.651059+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-issues",
+      "query": "scoring rules weak order range",
+      "url": "gh://search/issues?q=scoring+rules+weak+order+range&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:55.460851+00:00",
+      "hits_count": 11176
+    },
+    {
+      "source": "github-code",
+      "query": "2612.15764",
+      "url": "gh://search/code?q=2612.15764&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:57:59.298264+00:00",
+      "hits_count": 9
+    },
+    {
+      "source": "github-code",
+      "query": "kq_borda_range",
+      "url": "gh://search/code?q=kq_borda_range&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:02.194197+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-code",
+      "query": "\"Kelly-Qi\" Borda",
+      "url": "gh://search/code?q=%22Kelly-Qi%22+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:04.921588+00:00",
+      "hits_count": 6
+    },
+    {
+      "source": "github-code",
+      "query": "\"k-approval\" \"weak order\"",
+      "url": "gh://search/code?q=%22k-approval%22+%22weak+order%22&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:07.872822+00:00",
+      "hits_count": 9
+    },
+    {
+      "source": "github-code",
+      "query": "kApproval weakOrder",
+      "url": "gh://search/code?q=kApproval+weakOrder&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:12.011240+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-code",
+      "query": "\"range of the ranking\" \"scoring rules\"",
+      "url": "gh://search/code?q=%22range+of+the+ranking%22+%22scoring+rules%22&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:18.425033+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "datacite",
+      "query": "2612.15764",
+      "url": "https://api.datacite.org/dois?query=2612.15764&page[size]=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:25.163660+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "zenodo",
+      "query": "2612.15764",
+      "url": "https://zenodo.org/api/records?q=2612.15764&size=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:27.396968+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "dblp",
+      "query": "2612.15764",
+      "url": "https://dblp.org/search/publ/api?q=2612.15764&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T12:58:29.810503+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "datacite",
+      "query": "Kelly-Qi Conjecture",
+      "url": "https://api.datacite.org/dois?query=Kelly-Qi%20Conjecture&page[size]=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:31.843984+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "zenodo",
+      "query": "Kelly-Qi Conjecture",
+      "url": "https://zenodo.org/api/records?q=Kelly-Qi%20Conjecture&size=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:33.661699+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "dblp",
+      "query": "Kelly-Qi Conjecture",
+      "url": "https://dblp.org/search/publ/api?q=Kelly-Qi%20Conjecture&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T12:58:37.196581+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "datacite",
+      "query": "range of Borda",
+      "url": "https://api.datacite.org/dois?query=range%20of%20Borda&page[size]=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:38.734802+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "zenodo",
+      "query": "range of Borda",
+      "url": "https://zenodo.org/api/records?q=range%20of%20Borda&size=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:40.909417+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "dblp",
+      "query": "range of Borda",
+      "url": "https://dblp.org/search/publ/api?q=range%20of%20Borda&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T12:58:44.238048+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "datacite",
+      "query": "k-approval weak order",
+      "url": "https://api.datacite.org/dois?query=k-approval%20weak%20order&page[size]=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:58:45.779675+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "zenodo",
+      "query": "k-approval weak order",
+      "url": "https://zenodo.org/api/records?q=k-approval%20weak%20order&size=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:59:04.141161+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "dblp",
+      "query": "k-approval weak order",
+      "url": "https://dblp.org/search/publ/api?q=k-approval%20weak%20order&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T12:59:07.144211+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "datacite",
+      "query": "scoring rules weak order range",
+      "url": "https://api.datacite.org/dois?query=scoring%20rules%20weak%20order%20range&page[size]=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:59:08.682449+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "zenodo",
+      "query": "scoring rules weak order range",
+      "url": "https://zenodo.org/api/records?q=scoring%20rules%20weak%20order%20range&size=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:59:23.034900+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "dblp",
+      "query": "scoring rules weak order range",
+      "url": "https://dblp.org/search/publ/api?q=scoring%20rules%20weak%20order%20range&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T12:59:26.130395+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "datacite",
+      "query": "positional scoring weak order",
+      "url": "https://api.datacite.org/dois?query=positional%20scoring%20weak%20order&page[size]=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:59:27.697133+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "zenodo",
+      "query": "positional scoring weak order",
+      "url": "https://zenodo.org/api/records?q=positional%20scoring%20weak%20order&size=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:59:47.199797+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "dblp",
+      "query": "positional scoring weak order",
+      "url": "https://dblp.org/search/publ/api?q=positional%20scoring%20weak%20order&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T12:59:49.841945+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "datacite",
+      "query": "Karpov Karabekyan",
+      "url": "https://api.datacite.org/dois?query=Karpov%20Karabekyan&page[size]=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:59:51.394160+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "zenodo",
+      "query": "Karpov Karabekyan",
+      "url": "https://zenodo.org/api/records?q=Karpov%20Karabekyan&size=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:59:53.580931+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "dblp",
+      "query": "Karpov Karabekyan",
+      "url": "https://dblp.org/search/publ/api?q=Karpov%20Karabekyan&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T12:59:56.195113+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "datacite",
+      "query": "Jerry Kelly range correspondences",
+      "url": "https://api.datacite.org/dois?query=Jerry%20Kelly%20range%20correspondences&page[size]=15",
+      "http": 200,
+      "timestamp": "2026-12-13T12:59:57.736902+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "zenodo",
+      "query": "Jerry Kelly range correspondences",
+      "url": "https://zenodo.org/api/records?q=Jerry%20Kelly%20range%20correspondences&size=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:00:00.038818+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "dblp",
+      "query": "Jerry Kelly range correspondences",
+      "url": "https://dblp.org/search/publ/api?q=Jerry%20Kelly%20range%20correspondences&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T13:00:03.879657+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "osf-nodes",
+      "query": "2612.15764",
+      "url": "https://api.osf.io/v2/nodes/?filter[title]=2612.15764",
+      "http": 200,
+      "timestamp": "2026-12-13T13:00:05.412906+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "osf-nodes",
+      "query": "Borda range",
+      "url": "https://api.osf.io/v2/nodes/?filter[title]=Borda%20range",
+      "http": 200,
+      "timestamp": "2026-12-13T13:00:07.262986+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "osf-nodes",
+      "query": "k-approval",
+      "url": "https://api.osf.io/v2/nodes/?filter[title]=k-approval",
+      "http": 200,
+      "timestamp": "2026-12-13T13:00:09.462689+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "osf-nodes",
+      "query": "Karpov Karabekyan",
+      "url": "https://api.osf.io/v2/nodes/?filter[title]=Karpov%20Karabekyan",
+      "http": 200,
+      "timestamp": "2026-12-13T13:00:11.448713+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "hexagonmath-home",
+      "query": "hexagonmath-home",
+      "url": "https://r.jina.ai/https://hexagonmath.org",
+      "http": 200,
+      "timestamp": "2026-12-13T13:00:13.783033+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "hexagonmath-search-borda",
+      "query": "hexagonmath-search-borda",
+      "url": "https://r.jina.ai/https://hexagonmath.org/?q=Borda",
+      "http": 200,
+      "timestamp": "2026-12-13T13:00:20.675157+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "hexagonmath-search-scoring",
+      "query": "hexagonmath-search-scoring",
+      "url": "https://r.jina.ai/https://hexagonmath.org/?q=scoring",
+      "http": 200,
+      "timestamp": "2026-12-13T13:00:26.160214+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "gitlab-borda-range",
+      "query": "gitlab-borda-range",
+      "url": "https://gitlab.com/api/v4/projects?search=Borda+range&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:00:31.264090+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "gitlab-k-approval",
+      "query": "gitlab-k-approval",
+      "url": "https://gitlab.com/api/v4/projects?search=k-approval&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:00:33.069161+00:00",
+      "hits_count": 5
+    },
+    {
+      "source": "gitlab-2612-15764",
+      "query": "gitlab-2612-15764",
+      "url": "https://gitlab.com/api/v4/projects?search=2612.15764&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:00:35.294199+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "codeberg-borda",
+      "query": "codeberg-borda",
+      "url": "https://codeberg.org/api/v1/repos/search?q=Borda&limit=15",
+      "http": 429,
+      "timestamp": "2026-12-13T13:00:52.212834+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "codeberg-kapproval",
+      "query": "codeberg-kapproval",
+      "url": "https://codeberg.org/api/v1/repos/search?q=k-approval&limit=15",
+      "http": 429,
+      "timestamp": "2026-12-13T13:01:10.394641+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "hse-karpov",
+      "query": "hse-karpov",
+      "url": "https://r.jina.ai/https://www.hse.ru/en/org/persons/14242900",
+      "http": 200,
+      "timestamp": "2026-12-13T13:01:12.070380+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "hse-karabekyan",
+      "query": "hse-karabekyan",
+      "url": "https://r.jina.ai/https://www.hse.ru/en/org/persons/66351",
+      "http": 200,
+      "timestamp": "2026-12-13T13:01:17.627360+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-full-refs",
+      "query": "10.1007/s00355-015-0948-6",
+      "url": "https://api.crossref.org/works/10.1007/s00355-015-0948-6",
+      "http": 200,
+      "timestamp": "2026-12-13T13:06:11.974507+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-full-refs",
+      "query": "10.1016/j.mathsocsci.2019.08.003",
+      "url": "https://api.crossref.org/works/10.1016/j.mathsocsci.2019.08.003",
+      "http": 200,
+      "timestamp": "2026-12-13T13:06:13.269198+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-full-refs",
+      "query": "10.1007/s00199-015-0909-y",
+      "url": "https://api.crossref.org/works/10.1007/s00199-015-0909-y",
+      "http": 404,
+      "timestamp": "2026-12-13T13:06:15.471881+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "crossref-full-refs",
+      "query": "10.1016/0022-0531(89)90037-9",
+      "url": "https://api.crossref.org/works/10.1016/0022-0531%2889%2990037-9",
+      "http": 200,
+      "timestamp": "2026-12-13T13:06:16.718170+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-full-refs",
+      "query": "10.1007/BF00182570",
+      "url": "https://api.crossref.org/works/10.1007/BF00182570",
+      "http": 200,
+      "timestamp": "2026-12-13T13:06:17.996382+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-full-refs",
+      "query": "10.1007/BF00182574",
+      "url": "https://api.crossref.org/works/10.1007/BF00182574",
+      "http": 200,
+      "timestamp": "2026-12-13T13:06:19.255395+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-full-refs",
+      "query": "10.2307/1914043",
+      "url": "https://api.crossref.org/works/10.2307/1914043",
+      "http": 200,
+      "timestamp": "2026-12-13T13:06:20.516247+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-orcid",
+      "query": "Alexander_Karpov (0000-0002-2693-2389)",
+      "url": "https://api.crossref.org/works?filter=orcid:0000-0002-2693-2389&rows=50",
+      "http": 200,
+      "timestamp": "2026-12-13T13:06:21.775131+00:00",
+      "hits_count": 5
+    },
+    {
+      "source": "crossref-orcid",
+      "query": "Daniel_Karabekyan (0000-0003-1696-6160)",
+      "url": "https://api.crossref.org/works?filter=orcid:0000-0003-1696-6160&rows=50",
+      "http": 200,
+      "timestamp": "2026-12-13T13:06:23.394623+00:00",
+      "hits_count": 2
+    },
+    {
+      "source": "openalex",
+      "query": "KellyQi2016_oa",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1007/s00355-015-0948-6?mailto=<REDACTED_EMAIL>",
+      "http": 200,
+      "timestamp": "2026-12-13T13:06:25.550071+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "openalex-cites",
+      "query": "cites:W2301263786 (KellyQi2016_oa)",
+      "url": "https://api.openalex.org/works?filter=cites:W2301263786&per-page=50&mailto=<REDACTED_EMAIL>",
+      "http": 429,
+      "timestamp": "2026-12-13T13:06:41.788631+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "openalex",
+      "query": "Kelly2017_oa",
+      "url": "https://api.openalex.org/works?filter=ids.arxiv:https://arxiv.org/abs/1712.09629&mailto=<REDACTED_EMAIL>",
+      "http": 429,
+      "timestamp": "2026-12-13T13:06:57.740697+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "openalex",
+      "query": "KellyQi2015_oa",
+      "url": "https://api.openalex.org/works?filter=ids.arxiv:https://arxiv.org/abs/1507.03520&mailto=<REDACTED_EMAIL>",
+      "http": 429,
+      "timestamp": "2026-12-13T13:07:13.721544+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "openalex",
+      "query": "KellyQi2019_oa",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1016/j.mathsocsci.2019.08.003?mailto=<REDACTED_EMAIL>",
+      "http": 200,
+      "timestamp": "2026-12-13T13:07:15.025416+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "openalex-cites",
+      "query": "cites:W2974756465 (KellyQi2019_oa)",
+      "url": "https://api.openalex.org/works?filter=cites:W2974756465&per-page=50&mailto=<REDACTED_EMAIL>",
+      "http": 429,
+      "timestamp": "2026-12-13T13:07:31.147767+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "openalex",
+      "query": "Debord1987_oa",
+      "url": "https://api.openalex.org/works?search=%22matrices%20des%20preferences%20nettes%22&mailto=<REDACTED_EMAIL>",
+      "http": 429,
+      "timestamp": "2026-12-13T13:07:47.150721+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "openalex",
+      "query": "Karpov_oa_works",
+      "url": "https://api.openalex.org/works?filter=author.orcid:0000-0002-2693-2389&per-page=50&mailto=<REDACTED_EMAIL>",
+      "http": 429,
+      "timestamp": "2026-12-13T13:08:03.237585+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "openalex",
+      "query": "Karabekyan_oa_works",
+      "url": "https://api.openalex.org/works?filter=author.orcid:0000-0003-1696-6160&per-page=50&mailto=<REDACTED_EMAIL>",
+      "http": 429,
+      "timestamp": "2026-12-13T13:08:19.382040+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "crossref-author",
+      "query": "Jerry S. Kelly range",
+      "url": "https://api.crossref.org/works?query.author=Kelly&query.bibliographic=range%20social%20choice&rows=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:20.591808+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "crossref-author",
+      "query": "Shaofang Qi Borda",
+      "url": "https://api.crossref.org/works?query.author=Qi&query.bibliographic=Borda%20scoring&rows=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:22.116041+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "crossref-author",
+      "query": "Saari scoring weak orders fixed",
+      "url": "https://api.crossref.org/works?query.author=Saari&query.bibliographic=positional%20scoring%20voters%20rankings&rows=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:25.506287+00:00",
+      "hits_count": 7
+    },
+    {
+      "source": "crossref-author",
+      "query": "Llamazares k-approval scoring",
+      "url": "https://api.crossref.org/works?query.author=Llamazares&query.bibliographic=scoring%20k-approval%20ranking&rows=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:27.944111+00:00",
+      "hits_count": 6
+    },
+    {
+      "source": "crossref-author",
+      "query": "Cullinan Borda scoring ties",
+      "url": "https://api.crossref.org/works?query.author=Cullinan&query.bibliographic=Borda%20voting%20ranking%20ties&rows=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:30.244525+00:00",
+      "hits_count": 3
+    },
+    {
+      "source": "crossref-author",
+      "query": "Kruger Sanver scoring rankings",
+      "url": "https://api.crossref.org/works?query.author=Sanver&query.bibliographic=Kruger%20scoring%20ranking&rows=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:33.666937+00:00",
+      "hits_count": 6
+    },
+    {
+      "source": "crossref-author",
+      "query": "Terzopoulou Endriss ranking scoring",
+      "url": "https://api.crossref.org/works?query.author=Terzopoulou&query.bibliographic=Endriss%20ranking%20scoring&rows=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:35.599616+00:00",
+      "hits_count": 12
+    },
+    {
+      "source": "crossref-author",
+      "query": "Baigent scoring rankings",
+      "url": "https://api.crossref.org/works?query.author=Baigent&query.bibliographic=social%20choice%20scoring%20rankings&rows=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:37.726653+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "crossref-author",
+      "query": "Fishburn scoring weak order range",
+      "url": "https://api.crossref.org/works?query.author=Fishburn&query.bibliographic=scoring%20social%20welfare%20weak%20order&rows=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:40.381557+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "crossref-author",
+      "query": "Moulin positional scoring range",
+      "url": "https://api.crossref.org/works?query.author=Moulin&query.bibliographic=scoring%20rule%20weak%20order%20voters&rows=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:42.331353+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "arxiv-l3",
+      "query": "au:Cullinan AND (all:Borda OR all:voting OR all:scoring)",
+      "url": "https://export.arxiv.org/api/query?search_query=au%3ACullinan%20AND%20%28all%3ABorda%20OR%20all%3Avoting%20OR%20all%3Ascoring%29&start=0&max_results=20",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:44.582129+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "arxiv-l3",
+      "query": "au:Llamazares",
+      "url": "https://export.arxiv.org/api/query?search_query=au%3ALlamazares&start=0&max_results=20",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:45.969788+00:00",
+      "hits_count": 6
+    },
+    {
+      "source": "arxiv-l3",
+      "query": "au:Kruger AND au:Sanver",
+      "url": "https://export.arxiv.org/api/query?search_query=au%3AKruger%20AND%20au%3ASanver&start=0&max_results=20",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:47.315573+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "arxiv-l3",
+      "query": "au:Terzopoulou AND au:Endriss",
+      "url": "https://export.arxiv.org/api/query?search_query=au%3ATerzopoulou%20AND%20au%3AEndriss&start=0&max_results=20",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:49.072463+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "arxiv-l3",
+      "query": "(all:\"Gale-Ryser\" OR all:\"column sums\") AND (all:\"approval\" OR all:\"scoring rule\" OR all:\"plurality\")",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22Gale-Ryser%22%20OR%20all%3A%22column%20sums%22%29%20AND%20%28all%3A%22approval%22%20OR%20all%3A%22scoring%20rule%22%20OR%20all%3A%22plurality%22%29&start=0&max_results=20",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:50.430584+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "arxiv-l3",
+      "query": "all:\"plurality\" AND all:\"weak order\" AND (all:\"range\" OR all:\"voters\")",
+      "url": "https://export.arxiv.org/api/query?search_query=all%3A%22plurality%22%20AND%20all%3A%22weak%20order%22%20AND%20%28all%3A%22range%22%20OR%20all%3A%22voters%22%29&start=0&max_results=20",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:51.834357+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "arxiv-l3",
+      "query": "(all:\"two-valued\" OR all:\"(1,0)\" OR all:\"k-approval\") AND all:\"scoring\" AND (all:\"weak orders\" OR all:\"indifference classes\" OR all:\"ties\")",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22two-valued%22%20OR%20all%3A%22%281%2C0%29%22%20OR%20all%3A%22k-approval%22%29%20AND%20all%3A%22scoring%22%20AND%20%28all%3A%22weak%20orders%22%20OR%20all%3A%22indifference%20classes%22%20OR%20all%3A%22ties%22%29&start=0&max_results=20",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:53.191025+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "arxiv-l3",
+      "query": "all:\"scoring\" AND all:\"strict\" AND all:\"voters\" AND (all:\"k-approval\" OR all:\"plurality\") AND all:\"ties\"",
+      "url": "https://export.arxiv.org/api/query?search_query=all%3A%22scoring%22%20AND%20all%3A%22strict%22%20AND%20all%3A%22voters%22%20AND%20%28all%3A%22k-approval%22%20OR%20all%3A%22plurality%22%29%20AND%20all%3A%22ties%22&start=0&max_results=20",
+      "http": 200,
+      "timestamp": "2026-12-13T13:08:54.543568+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "exa-mcporter",
+      "query": "\"range of the ranking\" \"scoring rules\"",
+      "url": "mcporter://exa.web_search_exa?q=%22range%20of%20the%20ranking%22%20%22scoring%20rules%22",
+      "http": 429,
+      "timestamp": "2026-12-13T13:08:55.913420+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "exa-mcporter",
+      "query": "\"k-approval\" \"weak order\" \"range\" voters",
+      "url": "mcporter://exa.web_search_exa?q=%22k-approval%22%20%22weak%20order%22%20%22range%22%20voters",
+      "http": 429,
+      "timestamp": "2026-12-13T13:08:58.387854+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "exa-mcporter",
+      "query": "\"A conjecture on the construction of orderings by Borda\"",
+      "url": "mcporter://exa.web_search_exa?q=%22A%20conjecture%20on%20the%20construction%20of%20orderings%20by%20Borda%22",
+      "http": 429,
+      "timestamp": "2026-12-13T13:09:00.584597+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "exa-mcporter",
+      "query": "\"Range results for some social choice correspondences\"",
+      "url": "mcporter://exa.web_search_exa?q=%22Range%20results%20for%20some%20social%20choice%20correspondences%22",
+      "http": 429,
+      "timestamp": "2026-12-13T13:09:02.821266+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "exa-mcporter",
+      "query": "\"Karpov\" \"Karabekyan\" \"Borda\"",
+      "url": "mcporter://exa.web_search_exa?q=%22Karpov%22%20%22Karabekyan%22%20%22Borda%22",
+      "http": 429,
+      "timestamp": "2026-12-13T13:09:05.091845+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "exa-mcporter",
+      "query": "\"indifference classes\" \"k-approval\" \"fixed number of voters\"",
+      "url": "mcporter://exa.web_search_exa?q=%22indifference%20classes%22%20%22k-approval%22%20%22fixed%20number%20of%20voters%22",
+      "http": 429,
+      "timestamp": "2026-12-13T13:09:07.374492+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "jina-web",
+      "query": "numdam-debord-1987",
+      "url": "https://r.jina.ai/https://www.numdam.org/item/MSH_1987__97__5_0/",
+      "http": 200,
+      "timestamp": "2026-12-13T13:09:10.239574+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "jina-web",
+      "query": "syracuse-kelly",
+      "url": "https://r.jina.ai/https://www.maxwell.syr.edu/directory/jerry-s-kelly",
+      "http": 200,
+      "timestamp": "2026-12-13T13:09:15.176264+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "github-repo-meta",
+      "query": "ymkaddur/computer-science-problems",
+      "url": "gh://repos/ymkaddur/computer-science-problems?",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:06.468720+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "github-file",
+      "query": "ymkaddur/computer-science-problems/problems/CSP-0099.md",
+      "url": "gh://repos/ymkaddur/computer-science-problems/contents/problems/CSP-0099.md?",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:08.693270+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "github-dir",
+      "query": "ymkaddur/computer-science-problems root",
+      "url": "gh://repos/ymkaddur/computer-science-problems/contents/?",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:10.292826+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "github-prs",
+      "query": "ymkaddur/computer-science-problems PRs",
+      "url": "gh://repos/ymkaddur/computer-science-problems/pulls?state=all&per_page=20",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:11.939996+00:00",
+      "hits_count": 20
+    },
+    {
+      "source": "github-atlas-lean",
+      "query": "repo:facebookresearch/atlas-lean 2612.15764",
+      "url": "gh://search/issues?q=repo%3Afacebookresearch%2Fatlas-lean+2612.15764&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:13.771052+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "github-atlas-lean",
+      "query": "repo:facebookresearch/atlas-lean Karpov",
+      "url": "gh://search/issues?q=repo%3Afacebookresearch%2Fatlas-lean+Karpov&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:15.877065+00:00",
+      "hits_count": 4
+    },
+    {
+      "source": "github-atlas-lean",
+      "query": "repo:facebookresearch/atlas-lean Kelly Borda",
+      "url": "gh://search/issues?q=repo%3Afacebookresearch%2Fatlas-lean+Kelly+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:17.735184+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "github-atlas-lean",
+      "query": "repo:facebookresearch/atlas-lean k-approval",
+      "url": "gh://search/issues?q=repo%3Afacebookresearch%2Fatlas-lean+k-approval&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:20.341469+00:00",
+      "hits_count": 2365
+    },
+    {
+      "source": "github-atlas-lean",
+      "query": "repo:facebookresearch/atlas-lean scoring rule",
+      "url": "gh://search/issues?q=repo%3Afacebookresearch%2Fatlas-lean+scoring+rule&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:22.618270+00:00",
+      "hits_count": 138
+    },
+    {
+      "source": "github-atlas-lean",
+      "query": "repo:facebookresearch/atlas-lean Borda",
+      "url": "gh://search/issues?q=repo%3Afacebookresearch%2Fatlas-lean+Borda&per_page=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:24.880186+00:00",
+      "hits_count": 62
+    },
+    {
+      "source": "github-oma-pr",
+      "query": "open-math-agents#245123",
+      "url": "gh://repos/lefttosolve2/open-math-agents/issues/245123?",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:27.312768+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "github-oma-pr",
+      "query": "open-math-agents#246156",
+      "url": "gh://repos/lefttosolve2/open-math-agents/issues/246156?",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:29.334042+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "palomar-meta",
+      "query": "raw meta keys on ?q=Borda",
+      "url": "https://data.palomar-registry.org/api/v1/results?q=Borda",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:31.044249+00:00",
+      "hits_count": 0
+    },
+    {
+      "source": "palomar-entry",
+      "query": "PALOMAR-2026-11-06-000015",
+      "url": "https://data.palomar-registry.org/entries/PALOMAR-2026-11-06-000015-v1.json",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:32.444609+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "palomar-entry",
+      "query": "PALOMAR-2026-12-08-000011",
+      "url": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-08-000011-v1.json",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:34.358876+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "palomar-entry",
+      "query": "PALOMAR-2026-12-08-000025",
+      "url": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-08-000025-v1.json",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:35.911473+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "palomar-entry",
+      "query": "PALOMAR-2026-12-06-000078",
+      "url": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-06-000078-v1.json",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:37.306182+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "zenodo-record",
+      "query": "24873673",
+      "url": "https://zenodo.org/api/records/24873673",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:39.147689+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "zenodo-record",
+      "query": "24669964",
+      "url": "https://zenodo.org/api/records/24669964",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:41.331481+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "zenodo-record",
+      "query": "24668672",
+      "url": "https://zenodo.org/api/records/24668672",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:43.276113+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "zenodo-record",
+      "query": "25127692",
+      "url": "https://zenodo.org/api/records/25127692",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:44.919510+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "web-followup",
+      "query": "hexagon-llms",
+      "url": "https://hexagonmath.org/llms.txt",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:46.741097+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "web-followup",
+      "query": "hexagon-api-search-borda",
+      "url": "https://hexagonmath.org/api/papers?q=Borda",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:48.287192+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "web-followup",
+      "query": "hexagon-api-v1-borda",
+      "url": "https://hexagonmath.org/api/v1/papers?q=Borda",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:49.855658+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "web-followup",
+      "query": "hse-akarpov",
+      "url": "https://r.jina.ai/https://www.hse.ru/en/staff/akarpov",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:51.773366+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "web-followup",
+      "query": "hse-dkarabekyan",
+      "url": "https://r.jina.ai/https://www.hse.ru/en/staff/dkarabekyan",
+      "http": 200,
+      "timestamp": "2026-12-13T13:10:53.742919+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "dblp-retry",
+      "query": "Kelly Borda",
+      "url": "https://dblp.org/search/publ/api?q=Kelly%20Borda&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T13:10:58.296124+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "dblp-retry",
+      "query": "Karpov Condorcet",
+      "url": "https://dblp.org/search/publ/api?q=Karpov%20Condorcet&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T13:11:02.178564+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "dblp-retry",
+      "query": "Rank aggregation using scoring rules",
+      "url": "https://dblp.org/search/publ/api?q=Rank%20aggregation%20using%20scoring%20rules&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T13:11:06.037962+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "dblp-retry",
+      "query": "k-approval voting",
+      "url": "https://dblp.org/search/publ/api?q=k-approval%20voting&format=json&h=15",
+      "http": 202,
+      "timestamp": "2026-12-13T13:11:10.431172+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "semanticscholar-paper",
+      "query": "DOI:10.1007/s00355-015-0948-6",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI%3A10.1007/s00355-015-0948-6?fields=title,year,citationCount,citations.title,citations.year,references.title,references.year",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:14.346540+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "semanticscholar-paper",
+      "query": "ARXIV:1712.09629",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV%3A1712.09629?fields=title,year,citationCount,citations.title,citations.year,references.title,references.year",
+      "http": 429,
+      "timestamp": "2026-12-13T13:11:18.027948+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "semanticscholar-paper",
+      "query": "ARXIV:1507.03520",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV%3A1507.03520?fields=title,year,citationCount,citations.title,citations.year,references.title,references.year",
+      "http": 429,
+      "timestamp": "2026-12-13T13:11:21.654520+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "semanticscholar-paper",
+      "query": "ARXIV:2209.08856",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV%3A2209.08856?fields=title,year,citationCount,citations.title,citations.year,references.title,references.year",
+      "http": 429,
+      "timestamp": "2026-12-13T13:11:25.328433+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "semanticscholar-paper",
+      "query": "ARXIV:2612.15764",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV%3A2612.15764?fields=title,year,citationCount,citations.title,citations.year,references.title,references.year",
+      "http": 429,
+      "timestamp": "2026-12-13T13:11:29.253635+00:00",
+      "hits_count": null
+    },
+    {
+      "source": "github-tree",
+      "query": "DominikPeters/SocialChoiceLean",
+      "url": "gh://repos/DominikPeters/SocialChoiceLean/git/trees/HEAD?recursive=1",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:31.213762+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "hexagon-sitemap",
+      "query": "sitemap.xml",
+      "url": "https://hexagonmath.org/sitemap.xml",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:33.293110+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.2140/pjm.1957.7.1073",
+      "url": "https://api.crossref.org/works/10.2140/pjm.1957.7.1073",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:34.586814+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.4153/cjm-1957-044-3",
+      "url": "https://api.crossref.org/works/10.4153/cjm-1957-044-3",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:35.883128+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1017/cbo9780511721182",
+      "url": "https://api.crossref.org/works/10.1017/cbo9780511721182",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:37.165687+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1093/acprof:oso/9780198568209.001.0001",
+      "url": "https://api.crossref.org/works/10.1093/acprof%3Aoso/9780198568209.001.0001",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:38.434499+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1016/0166-218x(81)90025-1",
+      "url": "https://api.crossref.org/works/10.1016/0166-218x%2881%2990025-1",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:39.842990+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1137/0128067",
+      "url": "https://api.crossref.org/works/10.1137/0128067",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:41.135004+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1007/s001990050001",
+      "url": "https://api.crossref.org/works/10.1007/s001990050001",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:42.683681+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1007/bf00182573",
+      "url": "https://api.crossref.org/works/10.1007/bf00182573",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:44.306043+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1007/978-3-642-57748-2",
+      "url": "https://api.crossref.org/works/10.1007/978-3-642-57748-2",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:45.564812+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1017/ccol0521360552",
+      "url": "https://api.crossref.org/works/10.1017/ccol0521360552",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:46.865508+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1007/s11238-014-9429-0",
+      "url": "https://api.crossref.org/works/10.1007/s11238-014-9429-0",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:48.403566+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1016/0165-4896(91)90037-r",
+      "url": "https://api.crossref.org/works/10.1016/0165-4896%2891%2990037-r",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:49.652116+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1007/s10100-006-0011-x",
+      "url": "https://api.crossref.org/works/10.1007/s10100-006-0011-x",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:50.907084+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-classical",
+      "query": "10.1016/s0012-365x(00)00372-1",
+      "url": "https://api.crossref.org/works/10.1016/s0012-365x%2800%2900372-1",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:52.267857+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-3val-imbalance",
+      "query": "\"plurality with veto\" \"weak order\" range voters",
+      "url": "https://api.crossref.org/works?query=%22plurality%20with%20veto%22%20%22weak%20order%22%20range%20voters&rows=10",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:53.529876+00:00",
+      "hits_count": 10
+    },
+    {
+      "source": "crossref-3val-imbalance",
+      "query": "\"good-bad voting\" OR \"plurality-with-veto\" scoring ranking",
+      "url": "https://api.crossref.org/works?query=%22good-bad%20voting%22%20OR%20%22plurality-with-veto%22%20scoring%20ranking&rows=10",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:55.495560+00:00",
+      "hits_count": 10
+    },
+    {
+      "source": "crossref-3val-imbalance",
+      "query": "\"positive and negative voting\" OR \"approval-disapproval\" scoring ranking",
+      "url": "https://api.crossref.org/works?query=%22positive%20and%20negative%20voting%22%20OR%20%22approval-disapproval%22%20scoring%20ranking&rows=10",
+      "http": 200,
+      "timestamp": "2026-12-13T13:11:57.988424+00:00",
+      "hits_count": 10
+    },
+    {
+      "source": "crossref-3val-imbalance",
+      "query": "Mubayi Will West \"degree imbalances\" directed graphs",
+      "url": "https://api.crossref.org/works?query=Mubayi%20Will%20West%20%22degree%20imbalances%22%20directed%20graphs&rows=10",
+      "http": 200,
+      "timestamp": "2026-12-13T13:12:00.373464+00:00",
+      "hits_count": 10
+    },
+    {
+      "source": "crossref-3val-imbalance",
+      "query": "Pirzada \"imbalance\" \"directed\" multigraph sequence",
+      "url": "https://api.crossref.org/works?query=Pirzada%20%22imbalance%22%20%22directed%22%20multigraph%20sequence&rows=10",
+      "http": 200,
+      "timestamp": "2026-12-13T13:12:03.290618+00:00",
+      "hits_count": 10
+    },
+    {
+      "source": "crossref-3val-imbalance",
+      "query": "\"positional scoring\" \"strict\" ranking \"minimum number of voters\"",
+      "url": "https://api.crossref.org/works?query=%22positional%20scoring%22%20%22strict%22%20ranking%20%22minimum%20number%20of%20voters%22&rows=10",
+      "http": 200,
+      "timestamp": "2026-12-13T13:12:05.759544+00:00",
+      "hits_count": 10
+    },
+    {
+      "source": "arxiv-3val-imbalance",
+      "query": "(all:\"plurality with veto\" OR all:\"plurality-with-veto\" OR all:\"three-valued\") AND (all:\"weak order\" OR all:\"range\" OR all:\"scoring\")",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22plurality%20with%20veto%22%20OR%20all%3A%22plurality-with-veto%22%20OR%20all%3A%22three-valued%22%29%20AND%20%28all%3A%22weak%20order%22%20OR%20all%3A%22range%22%20OR%20all%3A%22scoring%22%29&start=0&max_results=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:12:08.169592+00:00",
+      "hits_count": 15
+    },
+    {
+      "source": "arxiv-3val-imbalance",
+      "query": "(all:\"degree imbalance\" OR all:\"imbalance sequence\") AND (all:\"digraph\" OR all:\"multigraph\" OR all:\"directed\")",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22degree%20imbalance%22%20OR%20all%3A%22imbalance%20sequence%22%29%20AND%20%28all%3A%22digraph%22%20OR%20all%3A%22multigraph%22%20OR%20all%3A%22directed%22%29&start=0&max_results=15",
+      "http": 200,
+      "timestamp": "2026-12-13T13:12:10.669777+00:00",
+      "hits_count": 5
+    },
+    {
+      "source": "hexagon-sitemap-2612",
+      "query": "2612-0.xml",
+      "url": "https://hexagonmath.org/sitemap/2612-0.xml",
+      "http": 200,
+      "timestamp": "2026-12-13T13:14:52.593223+00:00",
+      "hits_count": 0,
+      "note": "Scanned 1613 Dec 2026 HexagonMath URLs"
+    },
+    {
+      "source": "arxiv-pdf",
+      "query": "math/9807043 (Mubayi-Will-West)",
+      "url": "https://arxiv.org/pdf/math/9807043.pdf",
+      "http": 200,
+      "timestamp": "2026-12-13T13:14:54.818546+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-doi",
+      "query": "10.1007/s00355-010-0520-3",
+      "url": "https://api.crossref.org/works/10.1007/s00355-010-0520-3",
+      "http": 200,
+      "timestamp": "2026-12-13T13:14:57.276453+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-doi",
+      "query": "10.1002/bs.3830340105",
+      "url": "https://api.crossref.org/works/10.1002/bs.3830340105",
+      "http": 200,
+      "timestamp": "2026-12-13T13:14:58.623857+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-doi",
+      "query": "10.2139/ssrn.7138690",
+      "url": "https://api.crossref.org/works/10.2139/ssrn.7138690",
+      "http": 200,
+      "timestamp": "2026-12-13T13:15:00.369850+00:00",
+      "hits_count": 1
+    },
+    {
+      "source": "crossref-doi",
+      "query": "10.1007/s00355-013-0766-7",
+      "url": "https://api.crossref.org/works/10.1007/s00355-013-0766-7",
+      "http": 200,
+      "timestamp": "2026-12-13T13:15:01.679748+00:00",
+      "hits_count": 1
+    }
+  ],
+  "sanitization_note": "Sanitized for public repository archival: removed local filesystem paths, internal agent session identifiers, and API polite-pool email parameters while preserving all 261 logged requests (12 on 2026-12-12 and 249 on 2026-12-13, including 26 rate-limited responses and 19 palomar-api search queries) verbatim."
+}

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this formalization or paper, please cite it as below."
+title: "Fixed-Electorate Weak-Order Ranges and Voter Thresholds for Positional Scoring Rules"
+type: software
+version: "1.0.0"
+date-released: "2026-12-13"
+license: "Apache-2.0"
+repository-code: "https://github.com/lflowers01/karpov-karabekyan-scoring-range"
+authors:
+  - family-names: "Flowers"
+    given-names: "Lucas Daniel"
+    affiliation: "Purdue University"
+    email: "flower58@purdue.edu"
+keywords:
+  - "social choice"
+  - "positional scoring rules"
+  - "k-approval"
+  - "weak orders"
+  - "Lean 4"
+  - "Mathlib"
+preferred-citation:
+  type: article
+  title: "Fixed-Electorate Weak-Order Ranges and Voter Thresholds for k-Approval, Plurality, Veto, and Positional Scoring Rules"
+  authors:
+    - family-names: "Flowers"
+      given-names: "Lucas Daniel"
+  year: 2026
+  url: "https://github.com/lflowers01/karpov-karabekyan-scoring-range"
+  notes: "Co-released in paper/karpov-karabekyan-scoring-range.pdf inside this repository snapshot (staged locally for public GitHub release at https://github.com/lflowers01/karpov-karabekyan-scoring-range at the submitted commit SHA prior to Palomar intake)."

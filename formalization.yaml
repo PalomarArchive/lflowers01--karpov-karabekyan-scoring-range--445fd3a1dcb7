@@ -1,0 +1,499 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Fixed-Electorate Weak-Order Ranges and Voter Thresholds for Positional Scoring Rules"
+  description: >-
+    In arXiv:2612.15764v1 (9 December 2026, Section 11, p. 18), Alexander Karpov and
+    Daniel Karabekyan settled the Kelly-Qi conjecture on the fixed-voter weak-order range
+    of Borda's rule and asked three open questions for positional scoring rules other than
+    Borda's: which weak orders occur for a fixed number n of linear ballots on m
+    alternatives, whether the range is again determined by a parity condition on n, and
+    how many voters are needed. This Lean 4 (v4.36.0, Mathlib v4.36.0) package resolves
+    all three Section 11 questions for k-approval (1 <= k < m), plurality (k = 1), veto
+    (k = m - 1), and two-valued integer positional rules with a top-k cutoff
+    (IsTwoValuedWeight m k w), establishes exact range and strict-order threshold theorems
+    for the balanced three-valued rule (0, 1, ..., 1, 2) (best-worst voting /
+    plurality-with-veto), and proves general strict-order voter lower bounds: (1) exact
+    fixed-n weak-order range characterization for k-approval (kApproval_attainable_iff),
+    top-k-cutoff two-valued positive-affine invariance (twoValued_attainable_iff), and
+    (m - k)-approval reversal duality (kApproval_duality_iff); (2) refutation of parity-only
+    dependence for k-approval across even n >= 2 and odd n >= 3 for all m >= 3 and 1 <= k < m
+    (kApproval_parity_refutation_even, kApproval_parity_refutation_odd), plus the exact
+    [1, m - 1] criterion (kApproval_twoLevel_one_pred_iff); (3) exact k-approval voter
+    thresholds for strict orders (kApproval_strictOrder_iff), universal electorates
+    realizing all 2^(m - 1) ordered class-size patterns up to alternative relabeling
+    (kApproval_universal_electorate_iff), and asymptotic gcd(L) | nk completeness
+    (kApproval_gcd_complete_eventually); and (4) for (0, 1, ..., 1, 2), comparator-selected
+    exact n = 1 and n >= 2 weak-order ranges (pluralityWithVeto_attainable_one_iff,
+    pluralityWithVeto_attainable_iff) and strict-order voter threshold
+    (pluralityWithVeto_strictOrder_iff, from which failure of parity-only dependence on
+    n >= 2 for m >= 4 follows as a derived consequence), unselected Solution.lean companions
+    for universal sufficiency n >= floor(m^2 / 4) and the matching odd-m lower bound
+    (leaving a general even-m universal formula unanswered by this work beyond the computed cases m = 4, 6, 8),
+    and comparator-selected integer-span and bounded-support strict-order voter lower bounds
+    (positional_strictOrder_int_lower_bound, positional_strictOrder_support_lower_bound).
+  authors:
+    - "Lucas Daniel Flowers"
+  responsible_maintainers:
+    - "Lucas Daniel Flowers"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "cs.GT"
+    - "econ.TH"
+  msc2020:
+    - "91B12"
+    - "91B14"
+    - "05A05"
+    - "05A17"
+    - "11D04"
+
+sources:
+  - title: "Fixed-Electorate Weak-Order Ranges and Voter Thresholds for k-Approval, Plurality, Veto, and Positional Scoring Rules"
+    authors:
+      - "Lucas Daniel Flowers"
+    id: "paper/karpov-karabekyan-scoring-range.pdf"
+    type: "paper"
+    location: "Companion manuscript paper/karpov-karabekyan-scoring-range.pdf (LaTeX source paper/karpov-karabekyan-scoring-range.tex, Sections 3-5, Theorems 3.1-5.5) co-released in this repository snapshot"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Co-released companion expository manuscript in this repository snapshot (13 December
+      2026), presenting the mathematical proofs and context for the 14 comparator-selected
+      theorems and 5 unselected Lean companions. Prepared with AI assistance from Google
+      Antigravity (gemini-4-carbon, Google DeepMind) under the direction of Lucas Daniel
+      Flowers and staged for public GitHub publication at the exact submitted commit SHA in
+      https://github.com/lflowers01/karpov-karabekyan-scoring-range prior to Palomar
+      intake and registration.
+  - title: "A Proof of the Kelly-Qi Conjecture on the Range of Borda's Rule"
+    authors:
+      - "Alexander Karpov"
+      - "Daniel Karabekyan"
+    id: "https://arxiv.org/abs/2612.15764v1"
+    type: "paper"
+    location: "Section 1.2 (definitions), Corollary 1 (Borda weak-order range for n >= 2), and Section 11, Concluding remarks, p. 18 (9 December 2026; doi:10.48550/arXiv.2612.15764)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Poses the Section 11 open questions on the fixed-voter weak-order range, parity
+      dependence, and voter-count thresholds of non-Borda positional scoring rules, supplies
+      the Section 1.2 linear-ballot and weak-order pattern framework adapted to zero-based
+      Fin m indexing in Challenge.lean, and establishes Corollary 1 on Borda's weak-order
+      range for n >= 2 (collecting Kelly and Qi's 2016 Theorems 1 and 2 at m = 3, which
+      comparator-selected pluralityWithVeto_attainable_iff recovers via the affine shift
+      pluralityWithVetoWeight 3 = bordaWeight 3 - 1 while extending (0, 1, ..., 1, 2) to
+      all m >= 3 and characterizing k-approval and top-k-cutoff two-valued rules).
+      Section 10's Conjectures 1-2 (pp. 16-18) on 3-voter tournament score sequences and
+      permutation X-rays are outside the scope of this formalization.
+  - title: "A conjecture on the construction of orderings by Borda's rule"
+    authors:
+      - "Jerry S. Kelly"
+      - "Shaofang Qi"
+    id: "https://doi.org/10.1007/s00355-015-0948-6"
+    type: "paper"
+    location: "Social Choice and Welfare 47(1), pp. 113-125, Theorems 1 and 2 (2016); see also arXiv:1507.03520v1 (2015)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Formulated the fixed-electorate weak-order range problem and parity barrier for
+      Borda's rule and proved in Theorems 1 and 2 the even-n and odd-level cases that
+      already establish Borda's 3-alternative (m = 3) range for all n >= 2, recovered via
+      the affine shift pluralityWithVetoWeight 3 = bordaWeight 3 - 1 by comparator-selected
+      pluralityWithVeto_attainable_iff.
+  - title: "Range results for some social choice correspondences"
+    authors:
+      - "Jerry S. Kelly"
+    id: "https://arxiv.org/abs/1712.09629v1"
+    type: "paper"
+    location: "Sections 2 and 5 (December 2017; doi:10.48550/arXiv.1712.09629)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Characterizes fixed-n ranges of top-level choice-set correspondences (winner subsets
+      S <= X rather than full T-level weak-order rankings) for plurality and variable-cutoff
+      Brams-Fishburn approval. Comparator-selected kApproval_twoLevel_one_pred_iff extends
+      Kelly's Section 2 plurality winner-set criterion at |S| = m - 1 (k = 1, where the
+      sole non-winner forms its own bottom level) to general k-approval (1 <= k < m), while
+      kApproval_attainable_iff and the remaining selected theorems establish full T-level
+      weak-order characterizations, parity refutations, and voter thresholds beyond
+      top-level choice sets.
+  - title: "Construction of voting situations concordant with ranking patterns"
+    authors:
+      - "Emilio De Santis"
+      - "Fabio Spizzichino"
+    id: "https://doi.org/10.1007/s10203-023-00393-2"
+    type: "paper"
+    location: "Decisions in Economics and Finance 46(1), pp. 129-156, Section 4 (2023)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Studies electorate sizes realizing prescribed families of top-rank-count rankings
+      simultaneously across candidate subsets, providing related plurality realizability
+      bounds in a multi-subset concordance model (distinct from characterizing the exact
+      fixed-n weak-order range on a single fixed candidate set).
+  - title: "Characterizing best-worst voting systems in the scoring context"
+    authors:
+      - "Jose Luis Garcia-Lapresta"
+      - "A. A. J. Marley"
+      - "Miguel Martinez-Panero"
+    id: "https://doi.org/10.1007/s00355-009-0417-1"
+    type: "paper"
+    location: "Social Choice and Welfare 34(3), pp. 487-496 (2010; online September 2009)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Axiomatizes best-worst voting (plurality-with-veto, weight vector (-1, 0, ..., 0, +1),
+      affinely equivalent to pluralityWithVetoWeight m = (0, 1, ..., 1, 2)) in a
+      variable-electorate scoring context.
+  - title: "Approval compatible voting rules"
+    authors:
+      - "Zoi Terzopoulou"
+      - "Jerome Lang"
+      - "William S. Zwicker"
+    id: "https://doi.org/10.1007/s00355-025-01588-9"
+    type: "paper"
+    location: "Social Choice and Welfare 66, pp. 1-26 (2026)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Introduces approval compatibility of positional and ranking-based voting rules,
+      motivating the winner-set replication problem studied in Zenodo record 24547593.
+  - title: "Recovering approval winners from ranked ballots: best-worst voting and the approval-compatibility questions of Terzopoulou, Lang and Zwicker"
+    authors:
+      - "Anonymous"
+    id: "https://doi.org/10.5281/zenodo.24547593"
+    type: "paper"
+    location: "Zenodo preprint version 0.1.0 (26 November 2026; https://zenodo.org/records/24547593)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Studies Terzopoulou, Lang, and Zwicker's (2026) approval-compatibility problem for
+      winner sets under k-fold ballot replication, using best-worst voting and neutral two-
+      and three-ballot blocks specifically to assign net-zero rankings to removed empty and
+      universal approval ballots when k >= 2, rather than characterizing unrestricted
+      fixed-electorate full weak-order ranges (where un-replicated n - K = 1 also requires
+      single-arc subdivision).
+  - title: "A theorem on flows in networks"
+    authors:
+      - "David Gale"
+    id: "https://doi.org/10.2140/pjm.1957.7.1073"
+    type: "paper"
+    location: "Pacific Journal of Mathematics 7(2), pp. 1073-1082 (1957)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Classical (0, 1)-matrix row/column sum feasibility theorem whose uniform-row-sum
+      case R = (k, ..., k) collapses to 0 <= a_j <= n and sum a_j = nk; proved directly
+      for linear ballots in Solution.lean (ScoringRange.Combinatorial) via cyclic modular
+      intervals without network flows.
+  - title: "Combinatorial properties of matrices of zeros and ones"
+    authors:
+      - "H. J. Ryser"
+    id: "https://doi.org/10.4153/cjm-1957-044-3"
+    type: "paper"
+    location: "Canadian Journal of Mathematics 9, pp. 371-377 (1957)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Classical combinatorial characterization of (0, 1)-matrix classes A(R, C).
+  - title: "The Diophantine Frobenius Problem"
+    authors:
+      - "Jorge L. Ramirez Alfonsin"
+    id: "https://doi.org/10.1093/acprof:oso/9780198568209.001.0001"
+    type: "book"
+    location: "Oxford Lecture Series in Mathematics and Its Applications 30, Oxford University Press (2005)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Classical theory of numerical semigroups and Frobenius conductors underlying
+      asymptotic gcd(L) | nk completeness.
+  - title: "Realizing degree imbalances in directed graphs"
+    authors:
+      - "Dhruv Mubayi"
+      - "Todd G. Will"
+      - "Douglas B. West"
+    id: "https://doi.org/10.1016/S0012-365X(01)00048-6"
+    type: "paper"
+    location: "Discrete Mathematics 239(1-3), pp. 147-153 (2001); arXiv:math/9807043v1, p. 1"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Characterizes simple-digraph degree imbalances and notes unrestricted-arc routing;
+      contrasted here with loopless multidigraphs having a fixed number n of arcs in
+      pluralityWithVeto_attainable_one_iff and pluralityWithVeto_attainable_iff.
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-06-000015"
+    relationship: "independent"
+    note: >-
+      Pinned to version 1 (https://data.palomar-registry.org/entries/PALOMAR-2026-11-06-000015-v1.json,
+      jtraverso/gale-hoffman-feasibility at commit fa52c29c24edf7e9afdb487df3764affd43c51c7),
+      which formalizes network flows, Gale's feasibility theorem, and general Gale-Ryser
+      (0, 1)-matrix majorization. The present repository neither depends on nor adapts code
+      from that package and constructs linear-ballot profiles directly by cyclic modular
+      Finset.Ico intervals and directed-arc padding.
+
+status:
+  scope: >-
+    comparator.json selects all 14 target theorems in Solution.lean (zero sorry, zero
+    native_decide, axioms subset of propext, Classical.choice, and Quot.sound):
+    kApproval_attainable_iff, twoValued_attainable_iff, kApproval_duality_iff,
+    kApproval_parity_refutation_even, kApproval_parity_refutation_odd,
+    kApproval_strictOrder_iff, kApproval_twoLevel_one_pred_iff,
+    kApproval_universal_electorate_iff, kApproval_gcd_complete_eventually,
+    pluralityWithVeto_attainable_one_iff, pluralityWithVeto_attainable_iff,
+    pluralityWithVeto_strictOrder_iff, positional_strictOrder_int_lower_bound, and
+    positional_strictOrder_support_lower_bound. Unselected companions in Solution.lean
+    prove kApproval_half_step_two, plurality_frobenius_obstruction,
+    pluralityWithVeto_universal_of_quarter_sq,
+    pluralityWithVeto_odd_universal_not_attainable, and exists_profile_relabel_cells.
+    Unbalanced three-valued positional rules (0, a, b) with 2a != b, general r-valued
+    (r >= 4) positional weak-order ranges, a closed-form even-m universal threshold for
+    (0, 1, ..., 1, 2) beyond the computed cases m in {4, 6, 8} and the sufficient bound
+    floor(m^2 / 4) (left unanswered by this work), and Section 10 of arXiv:2612.15764v1 are
+    outside the selected scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ScoringRange.kApproval_attainable_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.twoValued_attainable_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.kApproval_duality_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.kApproval_parity_refutation_even"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.kApproval_parity_refutation_odd"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.kApproval_strictOrder_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.kApproval_twoLevel_one_pred_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.kApproval_universal_electorate_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.kApproval_gcd_complete_eventually"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.pluralityWithVeto_attainable_one_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.pluralityWithVeto_attainable_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.pluralityWithVeto_strictOrder_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.positional_strictOrder_int_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ScoringRange.positional_strictOrder_support_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Google Antigravity (T3 Code)"
+      tool_setup: >-
+        Google Antigravity (gemini-4-carbon, Google DeepMind) running in T3 Code on Windows
+        under the direction of Lucas Daniel Flowers carried out candidate screening,
+        computational probing, mathematical derivations, Lean 4 (v4.36.0) formalization,
+        and manuscript preparation; an independent Google Antigravity (gemini-4-neon)
+        worker conducted a second-model prior-art and classical-literature audit.
+    - method: "agent"
+      models:
+        - "gpt-6.2-sol"
+      framework: "OpenAI Codex CLI"
+      tool_setup: >-
+        OpenAI Codex CLI (gpt-6.2-sol, OpenAI) performed read-only pre-submission AI
+        editorial review of the assembled repository package against Palomar's mechanical
+        and review policies.
+  notes: >-
+    Lucas Daniel Flowers directed the research, set the verification gates, and takes
+    responsibility as the sole human author and maintainer; no AI system is listed in
+    project.authors or project.responsible_maintainers.
+
+fidelity:
+  divergences: >-
+    (1) Zero-based Fin m indexing: Karpov and Karabekyan (arXiv:2612.15764v1, Section 1.2)
+    index ranks by {1, ..., m}, whereas Challenge.lean uses zero-based Fin m = {0, ...,
+    m - 1} with LinearBallot m = Equiv.Perm (Fin m), bordaWeight m pos = pos.val + 1,
+    kApprovalWeight m k awarding 1 when m <= pos.val + k, and HasWeakOrderPattern ordering
+    nonempty indifference classes from lowest score to highest.
+    (2) Cleared integer inequalities and centered three-valued coordinates: strict-order
+    thresholds are stated in cleared integer form (m * (m - 1) <= 2 * n * min k (m - k),
+    avoiding N-division truncation), while pluralityWithVeto_attainable_iff centers cell
+    scores by c_i = score_i - n in [-n, n] so sum L[i] * c_i = 0 and
+    sum L[i] * max(c_i, 0) <= n.
+    (3) Ordered class-size patterns vs. labeled weak orders and rule scope:
+    HasWeakOrderPattern and kApproval_universal_electorate_iff quantify over positive
+    compositions L of m (2^(m - 1) ordered class-size patterns up to alternative
+    relabeling; e.g., at m = 3 there are 4 such patterns and 13 labeled weak orders,
+    connected by the unselected neutrality lemma exists_profile_relabel_cells). Unbalanced
+    three-valued rules (0, a, b) with 2a != b and general r-valued (r >= 4) positional
+    rules are outside the selected scope.
+    (4) Degenerate cutoffs, parity boundaries, and proof variants: IsTwoValuedWeight m k w
+    is defined for all m, k in N and degenerates alongside kApprovalWeight m k to a
+    constant vector when k = 0 or k >= m (genuinely two-valued iff 1 <= k < m). The
+    comparator-selected parity theorems kApproval_parity_refutation_even and
+    kApproval_parity_refutation_odd concern k-approval (existential n_1, n_2 witnessed in
+    Solution.lean by (2, m(m - 1)) and (3, m(m - 1) + 1)); for pluralityWithVetoWeight m,
+    m = 3 is affinely equivalent to Borda (realizing [1, 1, 1] at n = 1 and all 4
+    compositions for every n >= 2), while failure of parity-only dependence on n >= 2 for
+    m >= 4 is a derived consequence of pluralityWithVeto_strictOrder_iff. In Solution.lean,
+    kApproval_half_step_two shifts level scores c_i -> c_i + 1 via kApproval_attainable_iff
+    (where the paper also notes ballot-pair reversal), and kApproval_gcd_complete_eventually
+    bounds uniform Bezout coefficients as the sum of per-list coefficient sums over
+    boundedPosLists m m (enumerating lists of length <= m with entries in {1, ..., m} plus
+    the empty list, whereas the paper also states an alternative maximum bound).
+    (5) Prior overlaps, classical ingredients, and sign conventions: kApproval_twoLevel_one_pred_iff
+    extends Kelly's (2017, Section 2) |S| = m - 1 plurality choice-set criterion from k = 1
+    to 1 <= k < m, and pluralityWithVeto_attainable_iff recovers at m = 3 the 3-alternative
+    Borda range for n >= 2 established by Kelly and Qi (2016, Theorems 1 and 2; collected in
+    Karpov and Karabekyan 2026, Corollary 1) via the affine shift
+    pluralityWithVetoWeight 3 = bordaWeight 3 - 1, while the full T-level k-approval and
+    m >= 4 three-valued characterizations, parity refutations, and voter thresholds go
+    beyond those prior results. Uniform-row-sum (0, 1)-matrix feasibility (Gale 1957; Ryser
+    1957), additive submonoids and numerical-semigroup Frobenius conductors (Ramirez
+    Alfonsin 2005), digraph degree imbalances (Mubayi, Will, and West 2001, who define
+    imbalance as outdegree minus indegree whereas our (bottom, top) ballot arcs use indegree
+    minus outdegree), multi-subset top-rank concordance bounds (De Santis and Spizzichino
+    2023, Section 4), and best-worst voting / approval-compatibility work (Garcia-Lapresta,
+    Marley, and Martinez-Panero 2010; Terzopoulou, Lang, and Zwicker 2026; Zenodo 24547593)
+    are credited as prior background.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "OpenAI Codex CLI (gpt-6.2-sol)"
+    - "Google Antigravity (gemini-4-neon, independent prior-art audit)"
+    - "Google Antigravity (gemini-4-carbon, isolated read-only checks)"
+  notes: >-
+    Built on Lean v4.36.0 and Mathlib v4.36.0 with lake build Challenge Solution (zero
+    warnings on Solution) and verified locally with leanchecker -v Challenge, leanchecker
+    -v Solution, statement-parity checks, verify/verify_scoring_range.py, and read-only
+    OpenAI Codex CLI (gpt-6.2-sol) pre-submission review before public creation and push
+    of https://github.com/lflowers01/karpov-karabekyan-scoring-range. No human peer review
+    has taken place yet. Prior-art searches archived in verify/prior-art-search-log.json
+    comprise 261 logged requests across 12-13 December 2026 (12 cached baseline requests on
+    12 December and 249 live requests on 13 December, including 26 rate-limited responses):
+    19 search queries plus metadata/entry fetches on the Palomar Formalization Registry API
+    (https://data.palomar-registry.org/api/v1/results, rev. 2642, 2,691 entries / 1,994
+    projects, returning 9 raw hits for 'Kelly' and 1 for 'Gale Ryser', with 0 relevant
+    target matches after screening aside from independent PALOMAR-2026-11-06-000015-v1),
+    leanprover-community/mathlib4 at commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842, a
+    repository tree scan of DominikPeters/SocialChoiceLean, issue/PR and code searches on
+    google-deepmind/formal-conjectures, issue/PR searches and rate-limited code searches on
+    lefttosolve2/open-math-agents and conjectures-io/conjectures-contribution,
+    hexagonmath.org/sitemap/2612-0.xml, arXiv, Crossref, DataCite, Zenodo, Semantic Scholar,
+    OpenAlex, DBLP, OSF, and MathOverflow (examining Karpov-Karabekyan 2026, Kelly-Qi 2016,
+    Kelly 2017, De Santis-Spizzichino 2023, Garcia-Lapresta et al. 2010, Terzopoulou et al.
+    2026, Zenodo 24547593, Gale 1957, Ryser 1957, PALOMAR-2026-11-06-000015-v1, Ramirez
+    Alfonsin 2005, and Mubayi-Will-West 2001); beyond the two boundary overlaps noted in
+    fidelity.divergences, no prior characterization of these fixed-electorate full
+    weak-order ranges and thresholds was found, while coverage is incomplete and priority is
+    undetermined.
+
+alignment:
+  namespace: "ScoringRange"
+  statements:
+    - source: >-
+        Karpov and Karabekyan (arXiv:2612.15764v1, Section 11, p. 18), Question 1 (which
+        weak orders occur for fixed n under non-Borda scoring rules): resolved here for
+        k-approval, top-k-cutoff two-valued integer rules (IsTwoValuedWeight m k w),
+        (m - k)-approval duality, and the balanced three-valued rule (0, 1, ..., 1, 2) at
+        n = 1 and n >= 2.
+      lean:
+        - "ScoringRange.kApproval_attainable_iff"
+        - "ScoringRange.twoValued_attainable_iff"
+        - "ScoringRange.kApproval_duality_iff"
+        - "ScoringRange.pluralityWithVeto_attainable_one_iff"
+        - "ScoringRange.pluralityWithVeto_attainable_iff"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        Karpov and Karabekyan (arXiv:2612.15764v1, Section 11, p. 18), Question 2 (whether
+        the fixed-n range is described by parity): resolved directly here for k-approval
+        (1 <= k < m, m >= 3) together with the exact [1, m - 1] criterion (while parity
+        failure for (0, 1, ..., 1, 2) on n >= 2, m >= 4 is a derived consequence of
+        pluralityWithVeto_strictOrder_iff).
+      lean:
+        - "ScoringRange.kApproval_parity_refutation_even"
+        - "ScoringRange.kApproval_parity_refutation_odd"
+        - "ScoringRange.kApproval_twoLevel_one_pred_iff"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        Karpov and Karabekyan (arXiv:2612.15764v1, Section 11, p. 18), Question 3 (how many
+        voters are needed): exact voter-count threshold characterizations are proved in
+        comparator-selected theorems for k-approval strict, universal, and eventual-gcd
+        electorates and for the balanced three-valued strict-order threshold, alongside
+        comparator-selected necessary voter-count lower bounds for strict rankings under
+        general integer-span and bounded-support rules (with three-valued universal
+        sufficiency n >= floor(m^2 / 4) and matching odd-m lower bound in unselected
+        Solution.lean companions, and a general even-m universal formula left unanswered by
+        this work).
+      lean:
+        - "ScoringRange.kApproval_strictOrder_iff"
+        - "ScoringRange.kApproval_universal_electorate_iff"
+        - "ScoringRange.kApproval_gcd_complete_eventually"
+        - "ScoringRange.pluralityWithVeto_strictOrder_iff"
+        - "ScoringRange.positional_strictOrder_int_lower_bound"
+        - "ScoringRange.positional_strictOrder_support_lower_bound"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib (v4.36.0); Alexander Karpov, Daniel Karabekyan, Jerry S. Kelly, Shaofang Qi,
+  Jose Luis Garcia-Lapresta, A. A. J. Marley, Miguel Martinez-Panero, Zoi Terzopoulou,
+  Jerome Lang, William S. Zwicker, Emilio De Santis, and Fabio Spizzichino for the scoring
+  and choice-set literature; David Gale, H. J. Ryser, Jorge L. Ramirez Alfonsin, and
+  Dhruv Mubayi, Todd G. Will, and Douglas B. West for classical combinatorial and
+  Diophantine background; and Google Antigravity (gemini-4-carbon, gemini-4-neon, Google
+  DeepMind) and OpenAI Codex CLI (gpt-6.2-sol).

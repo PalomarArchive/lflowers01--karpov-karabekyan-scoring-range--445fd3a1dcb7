@@ -1,0 +1,522 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\hypersetup{
+  pdftitle={Fixed-Electorate Weak-Order Ranges and Voter Thresholds for k-Approval, Plurality, Veto, and Positional Scoring Rules},
+  pdfauthor={Lucas Daniel Flowers},
+  pdfkeywords={social choice, positional scoring rules, k-approval, plurality, veto, best-worst voting, weak orders, Lean 4, formal verification}
+}
+\emergencystretch=2em
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Fixed-Electorate Weak-Order Ranges of Positional Scoring Rules]{Fixed-Electorate Weak-Order Ranges and Voter Thresholds for \texorpdfstring{$k$}{k}-Approval, Plurality, Veto, and Positional Scoring Rules}
+\author{Lucas Daniel Flowers}
+\address{Purdue University, West Lafayette, Indiana, USA}
+\email{flower58@purdue.edu}
+\thanks{AI assistance: Google Antigravity (models \texttt{gemini-4-carbon} and \texttt{gemini-4-neon}, Google DeepMind) assisted with candidate screening, mathematical derivations, Lean~4 formalization, computational verification, prior-art auditing, and manuscript preparation, and OpenAI Codex CLI (model \texttt{gpt-6.2-sol}, OpenAI) performed read-only pre-submission AI editorial review of the repository package under the direction of the author, who takes responsibility for the content; see Section~\ref{sec:ai}.}
+\subjclass[2020]{Primary 91B12; Secondary 91B14, 05A05, 05A17, 11D04}
+\keywords{social choice, positional scoring rules, k-approval, plurality, veto, best-worst voting, weak orders, Lean 4, formal verification}
+\date{December 13, 2026}
+
+\begin{document}
+
+\begin{abstract}
+In \texttt{arXiv:2612.15764v1}, Alexander Karpov and Daniel Karabekyan settled the Kelly--Qi conjecture on the fixed-electorate weak-order range of Borda's rule and asked in Section~11 which weak orders occur for a fixed number $n$ of voters under other positional scoring rules, whether the range is again governed by parity, and how many voters are needed. We resolve all three questions for $k$-approval ($1 \le k < m$), plurality, veto, and two-valued integer positional rules with a top-$k$ cutoff, establish exact $n = 1$ and $n \ge 2$ weak-order ranges and the strict-order voter threshold for the balanced three-valued rule $(0,1,\dots,1,2)$ (best--worst voting, with parity failure for $m \ge 4$ derived from the strict-order theorem, universal sufficiency $\lfloor m^2/4\rfloor$ and matching odd-$m$ lower bound in unselected Lean companions, and even-$m$ universal values computed for $m \in \{4,6,8\}$), and prove general strict-order voter lower bounds. Under $k$-approval, an ordered positive composition $L=(m_1,\dots,m_T)$ of $m$ is attainable by $n \ge 1$ linear ballots if and only if $\sum_{r=1}^T m_r c_r = nk$ for integers $0 \le c_1 < \dots < c_T \le n$ (combining classical uniform-row-sum $(0,1)$-matrix feasibility of Gale and Ryser with ballot extension). Consequently, $k$-approval parity-only dependence fails across both even and odd electorates for all $m \ge 3$, strict orders require $m(m-1) \le 2n\min(k,m-k)$, universal electorates satisfy $m \mid nk$ and $m(m-1) \le n\min(k,m-k)$, and $\gcd(L) \mid nk$ suffices asymptotically by Frobenius semigroup theory. Fourteen target theorems (\texttt{comparator.json}) and five companion theorems are formalized in Lean~4 (\texttt{v4.36.0}) with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Given $m$ alternatives and $n$ voters submitting strict linear rankings, a positional scoring rule with weight vector $w = (w_0, w_1, \dots, w_{m-1})$ awards $w_r$ points to the alternative placed at rank $r$ ($0$ bottom, $m-1$ top) on each ballot and orders the alternatives from lowest total score to highest, grouping tied alternatives into indifference classes. Up to relabeling alternatives, the resulting social ranking is completely described by its \emph{weak-order pattern} $L = (m_1, \dots, m_T)$, the ordered positive integer composition of $m$ recording the cardinalities of the indifference classes from lowest score to highest. There are $2^{m-1}$ such ordered class-size patterns (for instance, at $m = 3$ there are $4$ patterns $[3], [1,2], [2,1], [1,1,1]$ corresponding to $13$ labeled weak orders on three named alternatives), and by neutrality realizing all $2^{m-1}$ patterns is equivalent to realizing all labeled weak orders.
+
+For Borda's rule $w_{\mathrm{Borda}} = (1, 2, \dots, m)$, Jerry~S. Kelly and Shaofang Qi~\cite{KellyQi2016} proved that every composition of $m$ occurs for every even $n \ge 2$, observed that odd $n$ forces $\gcd(m_1, \dots, m_T)$ to divide the total Borda score $nm(m+1)/2$, and conjectured that no further obstruction exists for $n \ge 3$. On December~9, 2026, Alexander Karpov and Daniel Karabekyan~\cite{KarpovKarabekyan2026} proved the Kelly--Qi conjecture in full by constructing three-voter profiles for all remaining even-class patterns. As a consequence, Borda's fixed-$n$ weak-order range depends on $n \ge 2$ \emph{only through its parity}, satisfies $n \mapsto n + 2$ monotonicity, and already reaches its full even or odd range at $n = 2$ or $n = 3$.
+
+In their concluding remarks~\cite[Section~11, p.~18]{KarpovKarabekyan2026}, Karpov and Karabekyan contrasted full weak-order rankings with top-level choice-set correspondences~\cite{Kelly2017} and posed three open questions:
+\begin{quote}
+\emph{``For scoring rules other than Borda's, the range of the ranking for a fixed number of voters is open: which weak orders occur, is the answer again described by a parity condition, and how many voters are needed?''}
+\end{quote}
+
+This paper resolves all three Section~11 questions for $k$-approval ($1 \le k < m$), plurality ($k = 1$), veto ($k = m - 1$), and two-valued integer positional rules with a top-$k$ cutoff (\texttt{IsTwoValuedWeight m k w}); establishes for the balanced three-valued rule $w_{3\text{-val}} = (0, 1, \dots, 1, 2)$ (best--worst voting or plurality-with-veto) its exact $n = 1$ and $n \ge 2$ weak-order ranges and comparator-selected strict-order voter threshold (identifying failure of parity-only dependence on $n \ge 2$ for $m \ge 4$ as a consequence of the strict-order theorem, proving universal sufficiency $n \ge \lfloor m^2/4\rfloor$ and the matching odd-$m$ lower bound as unselected \texttt{Solution.lean} companions, and computing even-$m$ universal thresholds for $m \in \{4,6,8\}$ while leaving a general even-$m$ formula unanswered here); and proves general strict-order voter lower bounds for integer-bounded and bounded-support positional scoring rules (unbalanced three-valued rules $(0, a, b)$ with $2a \ne b$ and rules with four or more distinct weights lie outside the results established here). Table~\ref{tab:overview} contrasts Borda's behavior with the regimes established in Sections~\ref{sec:kapproval}--\ref{sec:threevalued}.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of fixed-$n$ weak-order range properties ($m \ge 3$, $n \ge 1$).}\label{tab:overview}
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.06in}>{\raggedright\arraybackslash}p{1.94in}>{\raggedright\arraybackslash}p{0.84in}>{\raggedright\arraybackslash}p{1.09in}>{\raggedright\arraybackslash}p{1.02in}@{}}
+\toprule
+Rule & Fixed-$n$ range criterion & Parity-only? & Strict order $n$ & Universal $n$ \\
+\midrule
+Borda~\cite{KarpovKarabekyan2026} & $\gcd(L) \mid \tfrac{1}{2}nm(m{+}1)$ ($n{\ge}2$)$^*$ & Yes ($n{\ge}2$) & $n \ge 1$ & $n{\ge}2,\; 2{\mid}n(m{+}1)$ \\
+$k$-Approval ($1{\le}k{<}m$) & $0{\le}c_1{<}\dots{<}c_T{\le}n$, $\sum m_r c_r {=} nk$ & No ($\forall m{\ge}3$) & $n{\ge}\lceil \binom{m}{2}/k_* \rceil$ & $m{\mid}nk$, $nk_* {\ge} 2\binom{m}{2}$ \\
+$(0,1,\dots,1,2)$ & $-n{\le}c_1{<}\dots{<}c_T{\le}n$, $\sum m_r c_r {=} 0$, $\sum m_r c_r^+ {\le} n$ ($n{\ge}2$)$^\dagger$ & Yes ($m{=}3,n{\ge}2$); No ($m{\ge}4,n{\ge}2$)$^\P$ & $n{\ge}\tfrac{1}{2}q(q{+}1)$ & $n{\ge}\lfloor m^2/4\rfloor$$^\S$ \\
+Bounded $w \in [a,b]^m$ & Strict-ranking lower bounds only (Thm.~\ref{thm:general-lb}) & --- & $n{\ge}\max\bigl(\lceil\binom{m}{2}/\Sigma_*\rceil,\allowbreak\lceil\tfrac{m-1}{b-a}\rceil\bigr)^\ddagger$ & --- \\
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{6.25in}{\scriptsize $^*$At $n=1$, Borda realizes $[1,\dots,1]$ only. $^\dagger$At $n=1$, $(0,1,\dots,1,2)$ realizes $[1,m-2,1]$ only ($c_r^+ = \max(c_r,0)$). $^\P$Derived: at $m=3$, $(0,1,2)$ is an affine copy of Borda, recovering the $m=3, n \ge 2$ range of~\cite[Theorems~1--2]{KellyQi2016} (collected in~\cite[Corollary~1]{KarpovKarabekyan2026}); for $m \ge 4$ on $n \ge 2$, parity-only dependence fails since $[1,\dots,1]$ fails at $n=2$ and succeeds at $n = 2\lfloor m^2/4\rfloor$ (Thm.~\ref{thm:3val-strict}). Here $q = \lfloor m/2\rfloor$ and $k_* = \min(k, m - k)$. $^\S$Sufficient bound (exact for odd $m$; a general even-$m$ formula is left unanswered here beyond $m \in \{4,6,8\}$). $^\ddagger$Necessary lower bound for $[1,\dots,1]$ when $\Sigma_* = \min(\sum(w_i - a), \sum(b - w_i)) > 0$ ($a < b$).}
+}
+\end{table}
+
+Specifically, Section~\ref{sec:kapproval} proves the exact fixed-$n$ weak-order characterization for $k$-approval (Theorem~\ref{thm:kapproval-iff}), two-valued positive-affine invariance and $(m-k)$-approval reversal duality (Proposition~\ref{prop:duality}), and the universal refutation of parity-only dependence for $k$-approval across both even electorates $n \ge 2$ and odd electorates $n \ge 3$, alongside the exact two-level $[1, m-1]$ criterion (exhibiting plurality non-monotonicity at $m = 3, n = 2 \to 3 \to 4$ and $m = 5, n = 4 \to 6$, while whole-range inclusion fails under $n \mapsto n + 1$ for all $1 \le k < m$ and under $n \mapsto n + 2$ whenever $2k \ne m$ via the complete tie $[m]$) and half-approval $n \mapsto n + 2$ monotonicity at $2k = m$ (Theorem~\ref{thm:parity}). Section~\ref{sec:thresholds} proves the exact $k$-approval strict-order voter threshold (Theorem~\ref{thm:strict-k}), the exact universal-electorate threshold at which a single electorate size $n$ realizes every one of the $2^{m-1}$ class-size patterns (allowing a separate $n$-voter profile for each pattern)---whose unrounded capacity inequality $n\min(k, m-k) \ge m(m-1)$ is twice the strict-order bound $2n\min(k, m-k) \ge m(m-1)$ (after ceiling rounding and imposing $m \mid nk$, the minima need not have ratio~$2$: at $m = 6, k = 2$, the strict and universal minima are $8$ and $15$; Theorem~\ref{thm:univ-k})---and asymptotic $\gcd(L) \mid nk$ completeness with the plurality Frobenius obstruction at $n = m(m-2)$ (Theorem~\ref{thm:gcd}). Section~\ref{sec:threevalued} establishes the exact $n = 1$ and $n \ge 2$ weak-order ranges of $(0, 1, \dots, 1, 2)$ (Theorem~\ref{thm:3val-range}), its strict-order threshold $\lfloor m/2\rfloor(\lfloor m/2\rfloor + 1)/2$ (Theorem~\ref{thm:3val-strict}), its quarter-square universal sufficiency bound $\lfloor m^2/4\rfloor$ attained with equality for every odd $m = 2q + 1$ while leaving a general even-$m$ universal threshold formula unanswered here beyond $m \in \{4,6,8\}$ (Proposition~\ref{prop:3val-univ}), and general integer-span and bounded-support strict-order lower bounds (Theorem~\ref{thm:general-lb}).
+
+\paragraph{Prior work and classical ingredients.} Three classical combinatorial strands underlie parts of our arguments and are credited explicitly throughout: (1) the existence of an $n \times m$ $(0,1)$-matrix with uniform row sums $k$ and column sums $(a_1, \dots, a_m)$ iff $0 \le a_j \le n$ and $\sum_{j=1}^m a_j = nk$ is the degenerate uniform-row case of the Gale--Ryser theorem~\cite{Gale1957,Ryser1957,Brualdi2006}, where in Lean~4 we bypass network flows via an explicit cyclic modular interval partition lifted directly to linear ballots; (2) the asymptotic $\gcd(L) \mid nk$ sufficiency reflects classical numerical-semigroup conductor existence~\cite{RamirezAlfonsin2005}; and (3) our fixed-$n$ loopless multidigraph arc-padding and arc-subdivision realization for $(0,1,\dots,1,2)$ complements the unrestricted-arc and simple-digraph degree-imbalance characterization of Mubayi, Will, and West~\cite{MubayiWillWest2001}. In social choice, Kelly~\cite{Kelly2017} characterized top-level choice sets for plurality and variable-cutoff approval (matching our $[1, m-1]$ test when $k = 1$), Garc\'ia-Lapresta, Marley, and Mart\'inez-Panero~\cite{GarciaLapresta2010} axiomatized best--worst voting $(0,1,\dots,1,2)$ in a variable-electorate scoring context, a November~2026 preprint~\cite{ApprovalCompat2026} studied best--worst voting and cycle padding for approval-compatible winner sets under sincere ballot replication~\cite{Terzopoulou2026}, and Saari~\cite{Saari1989,Saari2000}, Debord~\cite{Debord1987}, and Boehmer, Bredereck, and Peters~\cite{Boehmer2026} studied unbounded-electorate dictionaries and rank-aggregation complexity; see Section~\ref{sec:related} for detailed comparisons.
+
+\section{Definitions and Conventions}\label{sec:defs}
+
+Throughout, $\mathbb{N} = \{0, 1, 2, \dots\}$. To match Lean~4's finite indexing transparently, we represent $m$ alternatives by $\mathrm{Fin}\,m = \{0, 1, \dots, m - 1\}$ and $n$ voters by $\mathrm{Fin}\,n = \{0, 1, \dots, n - 1\}$.
+
+\begin{definition}[Linear ballots, profiles, and positional scores]\label{def:profile}
+A \emph{linear ballot} on $m$ alternatives is a permutation $b \in S_m = \mathrm{Equiv.Perm}(\mathrm{Fin}\,m)$ assigning each alternative $x \in \mathrm{Fin}\,m$ its rank $b(x) \in \{0, \dots, m - 1\}$ from bottom ($0$) to top ($m - 1$). An \emph{$n$-voter profile} is a tuple $P = (P_0, \dots, P_{n-1}) : \mathrm{Fin}\,n \to S_m$. Given an integer positional weight vector $w : \mathrm{Fin}\,m \to \mathbb{Z}$, the total score of alternative $x$ under $P$ is
+\[
+  \mathrm{score}_w(P)(x) := \sum_{v \in \mathrm{Fin}\,n} w\bigl(P_v(x)\bigr).
+\]
+\end{definition}
+
+\begin{definition}[Canonical positional weight vectors]\label{def:weights}
+On $m$ alternatives ($\mathrm{pos} \in \mathrm{Fin}\,m$):
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{$k$-approval} (\texttt{kApprovalWeight m k}) sets $w(\mathrm{pos}) = 1$ if $m \le \mathrm{pos} + k$ (the top $k$ ranks $\{m - k, \dots, m - 1\}$ when $k \le m$) and $0$ otherwise; \emph{plurality} is $k = 1$ and \emph{veto} is $k = m - 1$.
+  \item A weight vector $w : \mathrm{Fin}\,m \to \mathbb{Z}$ satisfies \texttt{IsTwoValuedWeight m k w} (\emph{two-valued with top-$k$ cutoff} when $1 \le k < m$) if there exist integers $a < b$ such that $w(\mathrm{pos}) = b$ when $m \le \mathrm{pos} + k$ and $w(\mathrm{pos}) = a$ otherwise (degenerating alongside \texttt{kApprovalWeight m k} to a constant vector when $k = 0$ or $k \ge m$).
+  \item The \emph{balanced three-valued rule}, also called \emph{best--worst voting}~\cite{GarciaLapresta2010} or \emph{plurality-with-veto} (\texttt{pluralityWithVetoWeight m}), sets $w(\mathrm{pos}) = 2$ if $\mathrm{pos} + 1 = m$, $w(\mathrm{pos}) = 0$ if $\mathrm{pos} = 0$, and $w(\mathrm{pos}) = 1$ otherwise.
+  \item \emph{Borda's rule} (\texttt{bordaWeight m}) sets $w(\mathrm{pos}) = \mathrm{pos} + 1 \in \{1, \dots, m\}$, matching~\cite[Section~1.2]{KarpovKarabekyan2026}.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Weak-order patterns and attainability]\label{def:pattern}
+A score function $s : \mathrm{Fin}\,m \to \mathbb{Z}$ has \emph{weak-order pattern} $L = [m_0, \dots, m_{T-1}]$ (\texttt{HasWeakOrderPattern s L}) if $\mathrm{Fin}\,m$ partitions into $T = |L|$ pairwise disjoint subsets $X_0, \dots, X_{T-1}$ with $|X_i| = m_i > 0$ and strictly increasing integers $c_0 < c_1 < \dots < c_{T-1}$ such that $s(x) = c_i$ for all $x \in X_i$. Pattern $L$ is \emph{attainable} with $n$ voters under $w$ (\texttt{IsAttainablePattern n m w L}) if $\mathrm{score}_w(P)$ has pattern $L$ for some $n$-voter profile $P$.
+\end{definition}
+
+Notice that empty lists ($L = []$ when $m > 0$) and zero-sized indifference classes ($m_i = 0$) are excluded by $m_i > 0$ and $\bigsqcup_{i=0}^{T-1} X_i = \mathrm{Fin}\,m$, which forces $\sum_{i=0}^{T-1} m_i = m$. Any positional rule with rational weights reduces to an integer weight vector $w : \mathrm{Fin}\,m \to \mathbb{Z}$ having the identical weak-order range after multiplying by a positive common denominator. Moreover, because ballots map alternatives to ranks, for any permutation $\sigma \in S_m$ mapping old alternatives to new ones, setting $P'_v := P_v \circ \sigma^{-1}$ (in Lean, \texttt{fun v => $\tau$.trans (P v)} for $\tau = \sigma^{-1}$, since \texttt{Equiv.trans} evaluates $P_v \circ \tau$) satisfies $\mathrm{score}_w(P')(\sigma(x)) = \mathrm{score}_w(P)(x)$ and transports the cell scores $c_i$ onto the image cells $\sigma(X_i)$ (formalized as unselected companion \texttt{exists\_profile\_relabel\_cells} on \texttt{(X i).map $\tau$.symm.toEmbedding}); since bijectivity of $\sigma$ preserves cell sizes $|\sigma(X_i)| = m_i$, pairwise disjointness, and coverage of $\mathrm{Fin}\,m$, attaining pattern $L$ realizes every labeled weak order on $\mathrm{Fin}\,m$ with class-size sequence $L$.
+
+\section{Fixed-Electorate Range of \texorpdfstring{$k$}{k}-Approval and Two-Valued Rules}\label{sec:kapproval}
+
+\begin{theorem}[Fixed-electorate weak-order range of $k$-approval]\label{thm:kapproval-iff}
+Let $n \ge 1$ and $1 \le k < m$. A list $L = [m_0, \dots, m_{T-1}]$ of natural numbers is attainable by an $n$-voter profile on $m$ alternatives under $k$-approval if and only if $m_i > 0$ for all $0 \le i < T$, $\sum_{i=0}^{T-1} m_i = m$, and there exist integers $0 \le c_0 < c_1 < \dots < c_{T-1} \le n$ such that
+\begin{equation}\label{eq:kapproval-dioph}
+  \sum_{i=0}^{T-1} m_i c_i = n k.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Suppose profile $P$ induces pattern $L$ with cells $X_0, \dots, X_{T-1}$ and strictly increasing cell scores $c_0 < \dots < c_{T-1}$ in $\mathbb{Z}$. Disjointness and coverage of $\mathrm{Fin}\,m$ yield $m_i = |X_i| > 0$ and $\sum_i m_i = m$. Since each $X_i$ is nonempty, choosing $x_i \in X_i$ gives $c_i = \sum_{v=0}^{n-1} w(P_v(x_i)) \in [0, n]$. Summing scores over all alternatives and exchanging the order of summation gives
+\[
+  \sum_{i=0}^{T-1} m_i c_i = \sum_{x \in \mathrm{Fin}\,m} \mathrm{score}_w(P)(x) = \sum_{v \in \mathrm{Fin}\,n} \sum_{\mathrm{pos} \in \mathrm{Fin}\,m} w(\mathrm{pos}) = n k.
+\]
+
+\emph{Sufficiency.} Conversely, partition $\mathrm{Fin}\,m$ into contiguous intervals $X_i = [B_i, B_i + m_i)$ where $B_i = \sum_{j < i} m_j$, and set target score $a_x = c_i \in [0, n]$ for each $x \in X_i$, so $\sum_{x=0}^{m-1} a_x = \sum_i m_i c_i = nk$. Partition $\{0, 1, \dots, nk - 1\}$ into contiguous blocks $I_x = [S_x, S_x + a_x)$ with $S_x = \sum_{y < x} a_y$, and assign alternative $x$ to the voter set $V_x = \{t \bmod n : t \in I_x\}$ (Figure~\ref{fig:cyclic}). Because $|I_x| = a_x \le n$, the map $t \mapsto t \bmod n$ is injective on $I_x$, so $|V_x| = a_x$. Moreover, for each voter $v \in \mathrm{Fin}\,n$, the congruence class $\{t < nk : t \equiv v \pmod n\} = \{v + nq : 0 \le q < k\}$ has cardinality $k$; since the blocks $I_x$ partition $\{0, \dots, nk - 1\}$, voter $v$ belongs to $V_x$ for exactly $k$ alternatives $A_v = \{x : v \in V_x\}$. Choosing any bijection mapping $A_v$ onto the top $k$ ranks $\{m - k, \dots, m - 1\}$ and $\mathrm{Fin}\,m \setminus A_v$ onto $\{0, \dots, m - k - 1\}$ yields a linear ballot $P_v \in S_m$ contributing $w(P_v(x)) = 1$ if $v \in V_x$ and $0$ otherwise; across the completed profile $P = (P_0, \dots, P_{n-1})$, each $x \in X_i$ receives total score $\mathrm{score}_w(P)(x) = |V_x| = a_x = c_i$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.78, every node/.style={font=\footnotesize}]
+  \node[anchor=east] at (-0.25, 1.40) {$n = 2$ ($[1,2]$ ok):};
+  \draw[thick, fill=gray!15] (0, 1.12) rectangle (2.6, 1.68);
+  \node at (1.30, 1.40) {$I_1: t \in \{0\}$};
+  \draw[thick, fill=blue!12] (2.6, 1.12) rectangle (5.2, 1.68);
+  \node at (3.90, 1.40) {$I_2: t \in \{1\}$};
+  \node[anchor=west] at (5.45, 1.40) {$a = (0, 1, 1),\; c = (0, 1)$};
+
+  \node[anchor=east] at (-0.25, 0.45) {$n = 3$ ($[1,2]$ fails):};
+  \draw[thick, dashed, fill=red!10] (0, 0.17) rectangle (5.2, 0.73);
+  \node at (2.60, 0.45) {$c_0 + 2c_1 = 3\;\; (c_0, c_1 \in \mathbb{N})$};
+  \node[anchor=west] at (5.45, 0.45) {$(c_0,c_1) \in \{(3,0),(1,1)\}$, not $c_0 < c_1$};
+
+  \node[anchor=east] at (-0.25, -0.50) {$n = 4$ ($[1,2]$ ok):};
+  \draw[thick, fill=blue!12] (0, -0.78) rectangle (2.6, -0.22);
+  \node at (1.30, -0.50) {$I_1: \{0,1\}$};
+  \draw[thick, fill=green!14] (2.6, -0.78) rectangle (5.2, -0.22);
+  \node at (3.90, -0.50) {$I_2: \{2,3\}$};
+  \node[anchor=west] at (5.45, -0.50) {$a = (0, 2, 2),\; c = (0, 2)$};
+\end{tikzpicture}
+\caption{Cyclic modular allocation and failure of $n \mapsto n + 1$ monotonicity for plurality ($m = 3, k = 1$) on $L = [1, 2]$ across $n = 2, 3, 4$.}\label{fig:cyclic}
+\end{figure}
+
+\begin{proposition}[Two-valued invariance and reversal duality]\label{prop:duality}
+Let $n, m, k \in \mathbb{N}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item If $w : \mathrm{Fin}\,m \to \mathbb{Z}$ satisfies \texttt{IsTwoValuedWeight m k w}, then for every $L$, $L$ is attainable under $w$ if and only if $L$ is attainable under $k$-approval.
+  \item If $k \le m$, then $L$ is attainable under $k$-approval if and only if $L^{\mathrm{rev}}$ is attainable under $(m - k)$-approval. In particular, veto's range equals the set of reversed plurality patterns.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), $w(\mathrm{pos}) = a + (b - a) w_{k\text{-app}}(\mathrm{pos})$ gives $\mathrm{score}_w(P)(x) = na + (b - a)\mathrm{score}_{k\text{-app}}(P)(x)$; since $b - a > 0$, strictly increasing cell scores are preserved in both directions. For~(ii), composing each ballot $P_v$ with the order-reversing involution $\rho(\mathrm{pos}) = m - 1 - \mathrm{pos}$ satisfies $w_{(m-k)\text{-app}}(\rho(\mathrm{pos})) = 1 - w_{k\text{-app}}(\mathrm{pos})$, so $\mathrm{score}_{(m-k)\text{-app}}(P') = n - \mathrm{score}_{k\text{-app}}(P)$, reversing the strict order of the indifference classes $X_{T-1}, \dots, X_0$. Applying this implication twice uses $m - (m - k) = k$ and $(L^{\mathrm{rev}})^{\mathrm{rev}} = L$.
+\end{proof}
+
+\begin{theorem}[Refutation of parity-only dependence and monotonicity structure]\label{thm:parity}
+Let $m \ge 3$ and $1 \le k < m$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Even parity refutation (\texttt{kApproval\_parity\_refutation\_even}):} There exist even electorate sizes $n_1, n_2 \ge 2$ and a pattern $L$ attainable with $n_2$ voters under $k$-approval but not with $n_1$ voters (witnessed in \texttt{Solution.lean} by $n_1 = 2$ and $n_2 = m(m - 1) \ge 6$).
+  \item \emph{Odd parity refutation (\texttt{kApproval\_parity\_refutation\_odd}):} There exist odd electorate sizes $n_1, n_2 \ge 3$ and a pattern $L$ attainable with $n_2$ voters under $k$-approval but not with $n_1$ voters (witnessed in \texttt{Solution.lean} by $n_1 = 3$ and $n_2 = m(m - 1) + 1 \ge 7$).
+  \item \emph{Exact two-level $[1, m - 1]$ criterion (\texttt{kApproval\_twoLevel\_one\_pred\_iff}), whole-range non-inclusion, and step-$2$ companion:} For every $n \ge 1$, the pattern $[1, m - 1]$ is attainable under $k$-approval if and only if
+  \begin{equation}\label{eq:twolevel}
+    \lfloor n k / m \rfloor + 1 \le \lfloor n k / (m - 1) \rfloor.
+  \end{equation}
+  As a consequence of Theorem~\ref{thm:kapproval-iff} applied to the complete tie $L = [m]$ (attainable iff $m \mid nk$), whole-range inclusion fails under $n \mapsto n + 1$ for every $1 \le k < m$ (e.g., $n = m$ vs.\ $n = m + 1$) and fails under $n \mapsto n + 2$ whenever $2k \ne m$ (e.g., $n = m$ vs.\ $n = m + 2$). By contrast, when $m = 2k$ and $n \ge 1$, $n \mapsto n + 2$ range inclusion holds (unselected companion \texttt{kApproval\_half\_step\_two}) while parity-only dependence still fails by~(i)--(ii).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $m = 3$, then $k \in \{1, 2\}$; at $n_1 = 2$ the complete tie $L = [3]$ requires $3c_0 = 2k \in \{2, 4\}$ (impossible), whereas at $n_2 = 6$ setting $c_0 = 2k \le 4 \le 6$ solves $3c_0 = 6k$. If $m \ge 4$, any strict ranking $L = [1, \dots, 1]$ requires $m \ge 4$ distinct integers in $[0, n_1]$, impossible for $n_1 = 2$ ($|[0,2]| = 3 < 4$), whereas $n_2 = m(m - 1)$ satisfies Theorem~\ref{thm:strict-k} since $2 m(m - 1) \min(k, m - k) \ge 2 m(m - 1)$.
+
+(ii) In the case $2k \le m$, set $L = [1, \dots, 1, 2]$ ($m - 2$ ones followed by $2$, length $m - 1$). At $n_1 = 3$: if $m \ge 6$, $L$ has $m - 1 \ge 5 > 4 = |[0, 3]|$ levels, so no strictly increasing $c : \mathrm{Fin}\,(m - 1) \to [0, 3]$ exists; for $m = 3$ ($k = 1$), $c_0 + 2c_1 = 3$ with $0 \le c_0 < c_1 \le 3$ has no solution; for $m = 4$ ($k \in \{1, 2\}$), $c_0 + c_1 + 2c_2 = 3k \in \{3, 6\}$ fails because the four strictly increasing triples in $[0, 3]^3$ give sums $c_0 + c_1 + 2c_2 \in \{5, 7, 8, 9\}$; and for $m = 5$ ($k \in \{1, 2\}$), the single quadruple $(0, 1, 2, 3)$ gives $0 + 1 + 2 + 6 = 9 \notin \{3, 6\}$. At $n_2 = m(m - 1) + 1$, let $s = (m - 1)(k - 1)$, $B = (m - 2)(m - 3)/2$, $S_0 = (m - 2)s + B$, $\delta = (n_2 k - S_0) \bmod 2 \in \{0, 1\}$, and $t = (n_2 k - S_0 - \delta)/2$. Setting $c_i = s + i$ for $i < m - 3$, $c_{m-3} = s + (m - 3) + \delta$, and $c_{m-2} = t$ yields $0 \le c_0 < \dots < c_{m-2} \le n_2$ (using $2k \le m$ for $t \le n_2$) and $\sum_{i=0}^{m-3} c_i + 2t = n_2 k$. If instead $2k > m$, then $2(m - k) < m$, so applying Proposition~\ref{prop:duality}(ii) to $L^{\mathrm{rev}} = [2, 1, \dots, 1]$ transfers both attainability at $n_2$ and non-attainability at $n_1 = 3$. (Here $m \ge 3$ cannot be lowered to $m = 2$, where $1$-approval is positive-affinely equivalent to Borda's rule and parity-only dependence holds.)
+
+(iii) By Theorem~\ref{thm:kapproval-iff}, $[1, m - 1]$ is attainable iff $c_0 + (m - 1)c_1 = nk$ for $0 \le c_0 < c_1 \le n$. If such $(c_0, c_1)$ exists, then $(m - 1)c_1 \le nk < m c_1$, so $\lfloor nk/m \rfloor < c_1 \le \lfloor nk/(m - 1) \rfloor$, giving~\eqref{eq:twolevel}. Conversely, if~\eqref{eq:twolevel} holds, let $q = \lfloor nk/(m - 1) \rfloor$ and $r = nk \bmod (m - 1) < m - 1$. Since $k \le m - 1$, $q \le n$; if $r \ge q$, then $mq = (m - 1)q + q \le (m - 1)q + r = nk$, contradicting $q > \lfloor nk/m \rfloor$. Hence $0 \le r < q \le n$ and $r + (m - 1)q = nk$. Under plurality ($k = 1$),~\eqref{eq:twolevel} exhibits pattern-level non-monotonicity: at $m = 3, k = 1$ it holds for $n = 2, 4$ and fails at $n = 3$ ($n \mapsto n + 1$ failure), and at $m = 5, k = 1$ it holds at $n = 4$ ($0 + 1 \le 1$) and fails at $n = 6$ ($1 + 1 \not\le 1$, $n \mapsto n + 2$ failure). (Note that $[1, m - 1]$ itself need not fail monotonicity for every $2k \ne m$: for veto $k = m - 1$, $c = (0, n)$ realizes $[1, m - 1]$ at every $n \ge 1$, whereas whole-range inclusion fails via $[m]$ since $m \mid m k$ holds at $n = m$, $m \mid (m + 1)k$ fails for all $1 \le k < m$, and $m \mid (m + 2)k$ fails whenever $2k \ne m$.) Finally, when $m = 2k$, \texttt{Solution.lean} proves \texttt{kApproval\_half\_step\_two} directly from Theorem~\ref{thm:kapproval-iff} by shifting $c_i \mapsto c_i + 1 \le n + 1 < n + 2$ so $\sum_i m_i(c_i + 1) = nk + m = (n + 2)k$ (combinatorially, appending a reversed ballot pair $(b, \rho \circ b)$ adds $+1$ to every alternative).
+\end{proof}
+
+\section{Exact Voter Thresholds and Asymptotic Completeness}\label{sec:thresholds}
+
+\begin{theorem}[Strict-order voter threshold for $k$-approval]\label{thm:strict-k}
+Let $n \ge 1$ and $1 \le k < m$. The strict ranking $L = [1, \dots, 1]$ ($m$ ones) is attainable with $n$ voters under $k$-approval if and only if
+\begin{equation}\label{eq:strict-k}
+  m(m - 1) \le 2 n \min(k, m - k).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:kapproval-iff}, $[1, \dots, 1]$ is attainable iff there exist integers $0 \le c_0 < \dots < c_{m-1} \le n$ with $\sum_{i=0}^{m-1} c_i = nk$. Any such sequence satisfies $c_i \ge i$ and $n - c_{m-1-i} \ge i$ for all $i$, so summing gives $\binom{m}{2} \le nk$ and $\binom{m}{2} \le n(m - k)$, proving~\eqref{eq:strict-k}. Conversely, if~\eqref{eq:strict-k} holds, then $n \ge m - 1$ and $\Delta := nk - \binom{m}{2} \in [0,\, m(n - (m - 1))]$. Writing $\Delta = mq + r$ with $0 \le r < m$ and setting $c_i = i + q + \mathbf{1}_{i \ge m - r}$ yields $0 \le c_0 < \dots < c_{m-1} \le n$ and $\sum_{i=0}^{m-1} c_i = \binom{m}{2} + mq + r = nk$.
+\end{proof}
+
+\begin{theorem}[Universal-electorate characterization for $k$-approval]\label{thm:univ-k}
+Let $n \ge 1$ and $1 \le k < m$. An electorate of $n$ voters realizes every positive composition $L$ of $m$ (all $2^{m-1}$ ordered class-size patterns up to alternative relabeling) under $k$-approval if and only if
+\begin{equation}\label{eq:univ-k}
+  m \mid n k \quad\text{and}\quad m(m - 1) \le n \min(k, m - k).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Realizing the complete tie $L = [m]$ requires $m c_0 = nk$, so $m \mid nk$; write $nk = mq$. Realizing $[1, m - 1]$ gives $c_0 + (m - 1)c_1 = mq$ with $c_0 < c_1$, which forces $c_1 \ge q + 1$ and hence $mq = c_0 + (m - 1)c_1 \ge (m - 1)(q + 1)$, so $q \ge m - 1$, i.e., $nk \ge m(m - 1)$. Realizing $[m - 1, 1]$ gives $(m - 1)c_0 + c_1 = mq$ with $c_0 < c_1 \le n$, which forces $c_0 \le q - 1$ and hence $mq \le (m - 1)(q - 1) + n$, so $q + (m - 1) \le n$, i.e., $n(m - k) = m(n - q) \ge m(m - 1)$.
+
+\emph{Sufficiency.} Suppose $nk = mq$ with $m - 1 \le q$ and $q + (m - 1) \le n$. Given any composition $L = [m_0, \dots, m_{T-1}]$ of $m$ with $m_r > 0$, define prefix and suffix sums $P_r = \sum_{i < r} m_i$ and $S_r = \sum_{i > r} m_i$, and set the centered level scores
+\[
+  c_r := q + P_r - S_r \qquad (0 \le r < T).
+\]
+Since $P_r + m_r + S_r = m$ and $m_r \ge 1$, both $P_r \le m - 1$ and $S_r \le m - 1$, so $0 \le q - (m - 1) \le c_r \le q + (m - 1) \le n$. For $r < s$, $P_s - P_r \ge m_r \ge 1$ and $S_r - S_s \ge m_s \ge 1$, so $c_s - c_r \ge 2 > 0$. Finally, $\sum_r m_r P_r = \sum_{i < r} m_i m_r = \sum_r m_r S_r$ by symmetry of off-diagonal pairs, whence $\sum_{r=0}^{T-1} m_r c_r = m q = nk$.
+\end{proof}
+
+\begin{remark}\label{rem:univ-gap}
+Divisibility $m \mid nk$ combined with the strict-order bound $2n\min(k,m-k) \ge m(m-1)$ is strictly weaker than~\eqref{eq:univ-k}: at $m = 3, k = 1, n = 3$, both $[3]$ and $[1, 1, 1]$ occur while $[1, 2]$ fails, pushing the universal plurality threshold to $n = 6$; at $m = 4, k = 2, n = 4$, $[1, 3]$ fails, pushing the universal $2$-approval threshold to $n = 6$; and at $m = 6, k = 2$, the strict-order threshold is $\lceil 15/2 \rceil = 8$ whereas the universal threshold is $15$.
+\end{remark}
+
+\begin{theorem}[Asymptotic $\gcd$ completeness and plurality Frobenius barrier]\label{thm:gcd}
+Let $1 \le k < m$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item There exists a uniform voter threshold $N_0 \in \mathbb{N}$ such that for every $n \ge N_0$ and every positive composition $L = [m_0, \dots, m_{T-1}]$ of $m$, $L$ is attainable under $k$-approval if and only if $\gcd(m_0, \dots, m_{T-1}) \mid nk$.
+  \item Under plurality ($k = 1$) for $m \ge 3$, the electorate size $n = m(m - 2)$ satisfies $\gcd(1, m - 1) = 1 \mid n$ yet fails to realize $[1, m - 1]$ (unselected companion \texttt{plurality\_\allowbreak frobenius\_\allowbreak obstruction}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Necessity of $g := \gcd(L) \mid nk$ is immediate from $\sum_r m_r c_r = nk$. For sufficiency, let $u_0, \dots, u_{T-1} \in \mathbb{Z}$ be B\'ezout coefficients satisfying $\sum_{r=0}^{T-1} m_r u_r = g$; because there are only finitely many positive compositions of $m$ ($T \le m$, $1 \le m_r \le m$), a uniform integer bound $B \ge \max_r |u_r|$ across all such $L$ exists (taken here as the alternative bound $B := \max_L \max_r |u_r|$, and formalized in \texttt{Solution.lean} as the sum of per-list coefficient sums $\sum_r |u_r|$ over \texttt{boundedPosLists m m}, which enumerates all lists of length at most $m$ with entries in $\{1, \dots, m\}$ together with the empty list). Set $M = m B + 1$ and $\mathrm{pad} = M m + m B + 1$, and let $n \ge N_0 := m \cdot \mathrm{pad}$ satisfy $g \mid nk$. Since $g \mid \sum_r m_r = m$, dividing $nk = mq + \mathrm{rem}$ ($0 \le \mathrm{rem} < m$) gives $\mathrm{rem} = t g$ with $0 \le t < m$, while $q \ge \mathrm{pad}$ and $q + \mathrm{pad} \le n$ (using $1 \le k \le m - 1$). Setting
+\[
+  c_r := q + t u_r + M (P_r - S_r)
+\]
+gives $|t u_r| \le m B$, $c_{r+1} - c_r \ge 2M - 2mB = 2 > 0$, $0 \le c_r \le n$, and $\sum_r m_r c_r = mq + tg + 0 = nk$.
+
+(ii) For $n = m(m - 2)$ and $k = 1$, $\lfloor n/m \rfloor = m - 2$ and $\lfloor n/(m - 1) \rfloor = \lfloor ((m - 1)^2 - 1)/(m - 1) \rfloor = m - 2$, violating~\eqref{eq:twolevel}.
+\end{proof}
+
+\begin{remark}[Suffix-sum additive submonoid and Frobenius number]\label{rem:semigroup}
+Writing $d_0 = c_0 \ge 0$, $d_r = c_r - c_{r-1} \ge 1$ ($r \ge 1$), and suffix sums $R_r = \sum_{i=r}^{T-1} m_i$ transforms $\sum_{r=0}^{T-1} m_r c_r = nk$ into $\sum_{r=0}^{T-1} R_r d_r = nk$, i.e., membership of $nk - \sum_{r=1}^{T-1} R_r$ in the additive submonoid $\langle R_0, \dots, R_{T-1} \rangle \subseteq \mathbb{N}$ subject to $\sum_{r=0}^{T-1} d_r \le n$ (since $\gcd(R_0, \dots, R_{T-1}) = \gcd(L)$, dividing by $\gcd(L)$ yields a numerical semigroup; unscaled $\langle 4, 2 \rangle$ for $L = [2, 2]$ omits odd integers). Under plurality ($k = 1$), the upper bound $\sum_{r=0}^{T-1} d_r \le n$ is redundant because every suffix sum satisfies $R_r = \sum_{i=r}^{T-1} m_i \ge m_{T-1} \ge 1$ ($0 \le r < T$), whence $\sum_{r=0}^{T-1} d_r \le \sum_{r=0}^{T-1} R_r d_r = n$. For $L = [1, m - 1]$, $\gcd(m, m - 1) = 1$, so $\langle m, m - 1 \rangle$ is already a numerical semigroup with Frobenius number $m(m - 1) - m - (m - 1) = m^2 - 3m + 1$~\cite{RamirezAlfonsin2005}, making $n - (m - 1) = m^2 - 3m + 1$, i.e., $n = m(m - 2)$, the largest failing electorate.
+\end{remark}
+
+\section{Balanced Three-Valued Rule and General Positional Lower Bounds}\label{sec:threevalued}
+
+We next leave the two-valued regime and analyze the balanced three-valued rule $w_{3\text{-val}} = (0, 1, \dots, 1, 2)$ (best--worst voting~\cite{GarciaLapresta2010}) on $m \ge 3$ alternatives.
+
+\begin{theorem}[Single-voter and multi-voter range of plurality-with-veto]\label{thm:3val-range}
+Let $m \ge 3$ and $L = [m_0, \dots, m_{T-1}]$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item For $n = 1$ voter, $L$ is attainable under $w_{3\text{-val}}$ if and only if $L = [1, m - 2, 1]$.
+  \item For $n \ge 2$ voters, $L$ is attainable under $w_{3\text{-val}}$ if and only if $m_i > 0$ for all $i$, $\sum_{i=0}^{T-1} m_i = m$, and there exist integers $-n \le c_0 < c_1 < \dots < c_{T-1} \le n$ such that
+  \begin{equation}\label{eq:3val-iff}
+    \sum_{i=0}^{T-1} m_i c_i = 0 \quad\text{and}\quad \sum_{i=0}^{T-1} m_i \max(c_i, 0) \le n.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) A single ballot $b \in S_m$ assigns score $0$ to $b^{-1}(0)$, score $2$ to $b^{-1}(m - 1)$, and score $1$ to the remaining $m - 2 \ge 1$ alternatives, producing pattern $[1, m - 2, 1]$ and no other.
+
+(ii) \emph{Necessity.} Given an $n$-voter profile $P$ with cell scores $c^{\mathrm{raw}}_0 < \dots < c^{\mathrm{raw}}_{T-1}$ in $[0, 2n]$, set $c_i := c^{\mathrm{raw}}_i - n \in [-n, n]$. Since $\sum_{\mathrm{pos}} w_{3\text{-val}}(\mathrm{pos}) = 0 + (m - 2) + 2 = m$, total score conservation gives $\sum_i m_i c^{\mathrm{raw}}_i = nm$, so $\sum_i m_i c_i = 0$. Moreover, for every alternative $x$, $w_{3\text{-val}}(P_v(x)) - 1 \le w_{\mathrm{plur}}(P_v(x))$, so $\max(\mathrm{score}_{3\text{-val}}(P)(x) - n, 0) \le \mathrm{score}_{\mathrm{plur}}(P)(x)$; summing over $x \in \mathrm{Fin}\,m$ gives $\sum_i m_i \max(c_i, 0) \le n$.
+
+\emph{Sufficiency.} Assign $d_x = c_i$ on contiguous cells $X_i$ of sizes $m_i$, so $\sum_x d_x = 0$ and $K := \sum_x \max(d_x, 0) \le n$. By induction on $K$, $d$ decomposes as the net in-degree minus out-degree of $K$ loopless directed arcs $(w_1, u_1), \dots, (w_K, u_K)$ ($w_t \neq u_t$). If the remaining budget $r := n - K$ satisfies $r \neq 1$, then $r \in \{0, 2, 3, 4, \dots\}$ decomposes into neutral directed $2$-cycles $\{(0,1),(1,0)\}$ and at most one $3$-cycle $\{(0,1),(1,2),(2,0)\}$ (using $m \ge 3$), contributing $0$ to every alternative's net balance. If instead $r = 1$, then $n \ge 2$ forces $K = n - 1 \ge 1$; picking a third alternative $z \notin \{w_1, u_1\}$ ($m \ge 3$) subdivides $(w_1, u_1)$ into the two loopless arcs $(w_1, z)$ and $(z, u_1)$, preserving all net balances while raising the arc count from $K$ to $K + 1 = n$. Realizing each arc $(w_t, u_t)$ by a permutation $P_t \in S_m$ with $P_t(w_t) = 0$ and $P_t(u_t) = m - 1$ yields $\mathrm{score}_{3\text{-val}}(P)(x) = n + d_x$.
+\end{proof}
+
+\begin{theorem}[Strict-order voter threshold for plurality-with-veto]\label{thm:3val-strict}
+Let $n \ge 1$ and $m \ge 3$. The strict ranking $L = [1, \dots, 1]$ is attainable under $w_{3\text{-val}}$ if and only if
+\[
+  \frac{\lfloor m/2 \rfloor (\lfloor m/2 \rfloor + 1)}{2} \le n.
+\]
+\end{theorem}
+
+\begin{proof}
+For $n = 1$, Theorem~\ref{thm:3val-range}(i) gives $[1, \dots, 1] = [1, m - 2, 1] \iff m = 3 \iff \lfloor m/2\rfloor(\lfloor m/2\rfloor + 1)/2 = 1 \le 1$. For $n \ge 2$, Theorem~\ref{thm:3val-range}(ii) requires $m$ distinct integers $c_0 < \dots < c_{m-1}$ with $\sum c_i = 0$ and $P := \sum \max(c_i, 0) \le n$. Splitting into $s_+ = |\{i : c_i > 0\}|$ positive integers ($\ge 1, \dots, s_+$) and $s_- = m - s_+$ nonpositive integers ($\le 0, -1, \dots, -(s_- - 1)$) gives $P \ge s_+(s_+ + 1)/2$ and $P = -\sum_{c_i \le 0} c_i \ge s_-(s_- - 1)/2$. Either $s_+ \ge q := \lfloor m/2 \rfloor$ or $s_- \ge q + 1$; in both cases $P \ge q(q + 1)/2$. Conversely, the centered witness $c_i = i - q$ (for odd $m = 2q + 1$) or $c_i = i - q + \mathbf{1}_{i \ge q}$ (for even $m = 2q$, skipping $0$) has $\sum c_i = 0$ and $\sum \max(c_i, 0) = 1 + \dots + q = q(q + 1)/2 \le n$ (and for $m \ge 3$, $q(q + 1)/2 \le n$ with $n \ge 1$ and $m \ge 4$ implies $n \ge 3 \ge 2$).
+\end{proof}
+
+\begin{remark}[Parity boundary at $m = 3$ vs.\ $m \ge 4$]\label{rem:3val-parity}
+At $m = 3$, $w_{3\text{-val}} = (0, 1, 2) = w_{\mathrm{Borda}} - 1$ is positive-affinely equivalent to Borda's rule: $n = 1$ realizes $[1, 1, 1]$ only, whereas every $n \ge 2$ realizes all four positive compositions $[3], [1, 2], [2, 1], [1, 1, 1]$, recovering the $m = 3$ case already proved by Kelly and Qi~\cite[Theorems~1--2]{KellyQi2016} (and collected in~\cite[Corollary~1]{KarpovKarabekyan2026}). For $m \ge 4$, Theorem~\ref{thm:3val-strict} implies as a derived consequence that parity-only dependence fails on $n \ge 2$: $\lfloor m/2\rfloor(\lfloor m/2\rfloor + 1)/2 \ge 3$, so $[1, \dots, 1]$ is unattainable at even $n = 2$ (and at odd $n = 3$ whenever $m \ge 6$) while attainable for all $n \ge \lfloor m^2/4 \rfloor$.
+\end{remark}
+
+\begin{proposition}[Quarter-square universal bound and odd-$m$ equality]\label{prop:3val-univ}
+Let $m \ge 3$. Every electorate of size $n \ge \lfloor m^2 / 4 \rfloor$ realizes every positive composition $L$ of $m$ under $w_{3\text{-val}}$ (unselected companion \texttt{pluralityWithVeto\_universal\_of\_quarter\_sq}). Moreover, for every odd $m = 2q + 1 \ge 3$, the two-level pattern $L = [q, q + 1]$ is unattainable whenever $1 \le n < q(q + 1) = \lfloor m^2 / 4 \rfloor$ (unselected companion \texttt{pluralityWithVeto\_odd\_universal\_not\_attainable}), whereas for even $m \ge 4$ a general closed-form universal threshold formula is left unanswered here beyond the computed values in Table~\ref{tab:3val} and the upper bound $\lfloor m^2/4 \rfloor$.
+\end{proposition}
+
+\begin{proof}
+Note $\lfloor m^2/4 \rfloor \ge \lfloor 9/4 \rfloor = 2$ for $m \ge 3$. For any positive composition $L = [m_0, \dots, m_{T-1}]$ of $m$, the centered scores $c_r = P_r - S_r$ satisfy $c_0 < \dots < c_{T-1}$, $\sum_r m_r c_r = 0$, and $|c_r| \le m - 1 \le \lfloor m^2/4 \rfloor \le n$ (since $4(m - 1) \le m^2$ by $(m - 2)^2 \ge 0$), so $c_r \in [-n, n]$. Letting $U = \sum_{c_r > 0} m_r$ denote the total size of levels with $c_r > 0$, those levels occupy the suffix $[m - U, m)$, whose internal pair differences cancel, leaving $\sum_r m_r \max(c_r, 0) = U(m - U) \le \lfloor m^2 / 4 \rfloor \le n$ by AM--GM (formalized inductively via \texttt{shifted\_centered\_pos\_sum\_four\_mul\_le}). Conversely, for odd $m = 2q + 1 \ge 3$ ($q \ge 1$), $L = [q, q + 1]$ has length $2 \ne 3$ and hence is unattainable at $n = 1$ by Theorem~\ref{thm:3val-range}(i); for $2 \le n < q(q + 1)$, Theorem~\ref{thm:3val-range}(ii) requires $q c_0 + (q + 1)c_1 = 0$ with $c_0 < c_1$, which rewrites as $c_1 = q(-(c_0 + c_1)) > 0$ with $-(c_0 + c_1) \ge 1$, forcing $c_1 \ge q$ and $\sum_r m_r \max(c_r, 0) \ge (q + 1)c_1 \ge q(q + 1) > n$, contradiction.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact voter thresholds under $w_{3\text{-val}} = (0, 1, \dots, 1, 2)$ for $3 \le m \le 9$.}\label{tab:3val}
+{\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Alternatives $m$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ \\
+\midrule
+Strict-order threshold $\lfloor m/2\rfloor(\lfloor m/2\rfloor{+}1)/2$ & $1$ & $3$ & $3$ & $6$ & $6$ & $10$ & $10$ \\
+Empirical universal threshold $n_{\mathrm{univ}}(m)$ & $2$ & $3$ & $6$ & $6$ & $12$ & $15$ & $20$ \\
+Quarter-square bound $\lfloor m^2 / 4 \rfloor$ & $2$ & $4$ & $6$ & $9$ & $12$ & $16$ & $20$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{theorem}[General integer-span and bounded-support strict-order lower bounds]\label{thm:general-lb}
+Let $m \ge 2$ and let $w : \mathrm{Fin}\,m \to \mathbb{Z}$ be a positional weight vector.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item If $a \le w(\mathrm{pos}) \le b$ for all $\mathrm{pos} \in \mathrm{Fin}\,m$ and $[1, \dots, 1]$ is attainable with $n$ voters under $w$, then
+  \[
+    m(m - 1) \le 2 n \min\Bigl(\sum_{\mathrm{pos}} (w(\mathrm{pos}) - a),\; \sum_{\mathrm{pos}} (b - w(\mathrm{pos}))\Bigr) \quad\text{and}\quad m - 1 \le n(b - a).
+  \]
+  \item If $a \le w(\mathrm{pos})$ for all $\mathrm{pos}$ and $w(\mathrm{pos}) = a$ whenever $\mathrm{pos} + k < m$, then realizing $[1, \dots, 1]$ requires $m - 1 \le n k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $P$ realizes $[1, \dots, 1]$, so ordering the alternatives by score yields a bijection $e$ with $s_0 < s_1 < \dots < s_{m-1}$, where $s_i = \mathrm{score}_w(P)(e(i)) \in [na, nb]$. Then $s_{m-1} - s_0 \ge m - 1$ gives $m - 1 \le n(b - a)$; summing $s_i - na \ge i$ and $nb - s_{m-1-i} \ge i$ over $0 \le i < m$ gives~(i). For~(ii), each voter $v$ places at most $k$ alternatives in ranks $\mathrm{pos}$ with $\mathrm{pos} + k \ge m$, so all alternatives outside a union $U$ of size $|U| \le nk$ receive identical score $na$; injectivity of $\mathrm{score}_w(P)$ forces $|\mathrm{Fin}\,m \setminus U| \le 1$, whence $m - 1 \le |U| \le nk$.
+\end{proof}
+
+\section{Formalization in Lean 4}\label{sec:formal}
+
+The formalization targets Lean~4 toolchain \texttt{leanprover/\allowbreak lean4:\allowbreak v4.36.0} with Mathlib \texttt{v4.36.0}~\cite{Mathlib2020}, using Lean's \texttt{module} system with \texttt{autoImplicit} and \texttt{relaxedAutoImplicit} set to \texttt{false}:
+\begin{enumerate}[leftmargin=2em]\raggedright
+  \item \textbf{Challenge declarations and \texttt{comparator.json} theorem selection:} \texttt{Challenge.lean} declares the $16$ definitions and $14$ target theorems in namespace \texttt{ScoringRange}, and \texttt{comparator.json} selects the $14$ theorem names (with no separate definition selection), proved in \texttt{Solution.lean} with zero \texttt{sorry} and zero \texttt{native\_decide} using only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}: \texttt{kApproval\_\allowbreak attainable\_\allowbreak iff}, \texttt{twoValued\_\allowbreak attainable\_\allowbreak iff}, \texttt{kApproval\_\allowbreak duality\_\allowbreak iff}, \texttt{kApproval\_\allowbreak parity\_\allowbreak refutation\_\allowbreak even}, \texttt{kApproval\_\allowbreak parity\_\allowbreak refutation\_\allowbreak odd}, \texttt{kApproval\_\allowbreak strictOrder\_\allowbreak iff}, \texttt{kApproval\_\allowbreak twoLevel\_\allowbreak one\_\allowbreak pred\_\allowbreak iff}, \texttt{kApproval\_\allowbreak universal\_\allowbreak electorate\_\allowbreak iff}, \texttt{kApproval\_\allowbreak gcd\_\allowbreak complete\_\allowbreak eventually}, \texttt{pluralityWithVeto\_\allowbreak attainable\_\allowbreak one\_\allowbreak iff}, \texttt{pluralityWithVeto\_\allowbreak attainable\_\allowbreak iff}, \texttt{pluralityWithVeto\_\allowbreak strictOrder\_\allowbreak iff}, \texttt{positional\_\allowbreak strictOrder\_\allowbreak int\_\allowbreak lower\_\allowbreak bound}, and \texttt{positional\_\allowbreak strictOrder\_\allowbreak support\_\allowbreak lower\_\allowbreak bound}.
+  \item \textbf{Unselected Lean companions and proof details:} \texttt{Solution.lean} states \texttt{ScoringRange}'s definitions without importing \texttt{Challenge}; namespace \texttt{ScoringRange.\allowbreak Combinatorial} proves cyclic modular $k$-approval realization and directed-arc three-valued realization; namespace \texttt{ScoringRange.\allowbreak Bridge} bridges \texttt{HasWeakOrderPattern} to ballot profiles; namespace \texttt{ScoringRange.\allowbreak Arithmetic} proves the threshold, parity-refutation, centered-score, and B\'ezout engines (bounding uniform B\'ezout coefficients by a finite sum over bounded lists of length $\le m$); and namespace \texttt{ScoringRange} proves two-valued invariance, reversal duality, $n = 1$ three-valued attainability, general positional lower bounds, and unselected companions \texttt{kApproval\_\allowbreak half\_\allowbreak step\_\allowbreak two} (proved algebraically via $c_i \mapsto c_i + 1$ in \texttt{kApproval\_\allowbreak attainable\_\allowbreak iff}), \texttt{plurality\_\allowbreak frobenius\_\allowbreak obstruction}, \texttt{pluralityWithVeto\_\allowbreak universal\_\allowbreak of\_\allowbreak quarter\_\allowbreak sq}, \texttt{pluralityWithVeto\_\allowbreak odd\_\allowbreak universal\_\allowbreak not\_\allowbreak attainable}, and \texttt{exists\_\allowbreak profile\_\allowbreak relabel\_\allowbreak cells}.
+  \item \textbf{Informal and computational items:} Remark~\ref{rem:semigroup} is expository, and the even-$m$ empirical row $n_{\mathrm{univ}}(m)$ in Table~\ref{tab:3val} is computed by \texttt{verify/\allowbreak verify\_scoring\_range.py}. Local checks run \texttt{lake build Challenge Solution}, \texttt{lake env leanchecker -v Challenge}, and \texttt{lake env leanchecker -v Solution}, while \texttt{leanprover/comparator} runs via the pinned Palomar mechanical preflight workflow.
+\end{enumerate}
+
+\section{Computational Methods and Reproducibility}\label{sec:comp}
+
+The standalone script \texttt{verify/verify\_scoring\_range.py} (output archived in \texttt{verify/\allowbreak verification-output.json}) uses exact Python integer arithmetic, pseudopolynomial knapsack dynamic programming, explicit ballot construction, and unconditional runtime \texttt{require(...)} checks to cross-check:
+\begin{itemize}[leftmargin=2em]
+  \item $4$ negative control checks confirming the verifier rejects false formulas, $126$ triples $(m, k, n)$ on $2 \le m \le 7, 1 \le k < m, 1 \le n \le 6$ across $3{,}852$ compositions and $989$ constructed two-valued profiles, $126$ reversal-duality triples on the same $1 \le n \le 6$ grid, and half-approval ($2k = m$) step-$2$ inclusion on $m \in \{2, 4, 6\}$ for starting $1 \le n \le 4$;
+  \item $2{,}640$ strict-order threshold instances ($2 \le m \le 12, 1 \le n \le 40$), $2{,}352$ universal-electorate instances ($2 \le m \le 8, 1 \le n \le 84$), both an even and an odd parity-refutation witness pair for each of $104$ parameter pairs $(m, k)$ on $3 \le m \le 15$ ($208$ witness pairs total), $104$ step-$1$ and $98$ step-$2$ ($2k \ne m$) whole-range non-inclusion checks, and the last-failing plurality Frobenius values $m(m - 2) \in \{3, 8, 15, 24, 35, 48\}$ checked through $n = 84$ for $3 \le m \le 8$ both directly on $[1, m - 1]$ and as the last $\gcd$-eligible failure across all compositions;
+  \item $328$ balanced three-valued dynamic-programming checks and $191$ constructed three-valued profiles ($m \in \{3, 4, 5\}$ with $1 \le n \le 6$, and $m = 6$ with $1 \le n \le 5$), Table~\ref{tab:3val} for $3 \le m \le 9$ (stopping at the earliest succeeding $n$ up to search cap $39$), and $4$ general bounded-span positional rules with $m \in \{4, 5, 6\}$.
+\end{itemize}
+From the repository root, all checks reproduce via:
+\begin{verbatim}
+  lake exe cache get
+  lake build Challenge Solution
+  lake env leanchecker -v Challenge
+  lake env leanchecker -v Solution
+  python verify/verify_scoring_range.py
+\end{verbatim}
+
+\section{Related Work and Status of the Problem}\label{sec:related}
+
+The realizability of pairwise majority tournaments and net-preference margins with unbounded electorates goes back to McGarvey~\cite{McGarvey1953}, Stearns~\cite{Stearns1959}, and Debord~\cite{Debord1987}. For positional scoring rules, Young~\cite{Young1974,Young1975} axiomatized Borda and general scoring functions via reinforcement over variable electorates, Fishburn~\cite{Fishburn1981} studied inverted rankings across distinct monotone weight vectors, Saari~\cite{Saari1989,Saari2000} characterized ranking dictionaries over rational or unbounded electorates (where profiles can be replicated to clear denominators), and Boehmer, Bredereck, and Peters~\cite{Boehmer2026} analyzed axiomatic and parameterized complexity properties of scoring-based rank aggregation.
+
+For a \emph{fixed} finite electorate size $n$, Kelly and Qi~\cite{KellyQi2015,KellyQi2016} introduced the weak-order range problem for Borda's rule (see also~\cite{KellyQi2019} on balancedness of winner correspondences), and Kelly~\cite{Kelly2017} characterized fixed-$n$ ranges of \emph{social choice correspondences} (top-level winner subsets $S \subseteq X$ only) for plurality~\cite[Section~2]{Kelly2017} and variable-cutoff approval~\cite[Section~5]{Kelly2017}. In Kelly's Section~2 plurality criterion, a candidate subset $S \subseteq \mathrm{Fin}\,m$ of size $s$ ($1 \le s \le m$) is the plurality winner set iff $s \le n$ (necessary since each tied winner receives score $\ge 1$ when $n \ge 1$) and either $m \mid n$ (when $s = m$) or $\lfloor n/s \rfloor > \lceil (n - s\lfloor n/s \rfloor)/(m - s) \rceil$ (when $1 \le s < m$, ensuring the $s$ tied winners strictly outscore every non-winner; merely bounding non-winner scores below $n/s$ does not suffice, as shown at $m = 4, n = 10$ by scores $(3, 3, 4, 0)$ where candidates~$1$ and~$2$ tie and both outsiders score below $5$, yet candidate~$3$ wins). At $s = m - 1$, the sole non-winner automatically forms a single bottom indifference class, so Theorem~\ref{thm:parity}(iii) ($L = [1, m - 1]$) extends Kelly's Section~2 plurality test from $k = 1$ to $1 \le k < m$, whereas for $1 \le s \le m - 2$ Kelly allows the $m - s \ge 2$ non-winners to split across multiple lower levels while Theorem~\ref{thm:kapproval-iff} prescribes all $T$ level sizes. Relatedly, De~Santis and Spizzichino~\cite[Section~4]{DeSantisSpizzichino2023} study electorate sizes that realize prescribed families of top-rank-count rankings concordantly across candidate subsets, yielding plurality bounds in a simultaneous-subset model distinct from exact weak-order ranges on a single fixed candidate set. For the balanced three-valued rule $(0, 1, \dots, 1, 2)$ (whose $m = 3, n \ge 2$ case in Theorem~\ref{thm:3val-range}(ii) recovers the $3$-alternative Borda range established by Kelly and Qi~\cite[Theorems~1--2]{KellyQi2016} and collected in Karpov and Karabekyan~\cite[Corollary~1]{KarpovKarabekyan2026} via the affine shift $w_{3\text{-val}} = w_{\mathrm{Borda}} - 1$), Garc\'ia-Lapresta, Marley, and Mart\'inez-Panero~\cite{GarciaLapresta2010} axiomatized best--worst voting in a variable-electorate scoring context, and an unrefereed November~2026 Zenodo preprint~\cite{ApprovalCompat2026} studied best--worst voting for the approval-compatibility problem of Terzopoulou, Lang, and Zwicker~\cite{Terzopoulou2026}, using neutral $2$- and $3$-ballot blocks specifically to assign net-zero rankings to removed empty and universal approval ballots after $k$-fold replication ($k \ge 2$), rather than characterizing unrestricted fixed-$n$ full weak-order ranges (where un-replicated $n - K = 1$ also requires single-arc subdivision). Karpov and Karabekyan~\cite{KarpovKarabekyan2026} resolved Borda's weak-order range in December 2026 and posed the Section~11 questions studied here; their separate Section~10 conjectures on three-voter tournament score sequences and permutation X-rays remain outside our scope.
+
+On the combinatorial side, Gale~\cite{Gale1957} and Ryser~\cite{Ryser1957} (see Brualdi~\cite{Brualdi2006}, and independent Palomar entry \href{https://data.palomar-registry.org/entries/PALOMAR-2026-11-06-000015-v1.json}{\texttt{PALOMAR-2026-11-06-000015-v1}} at commit \texttt{fa52c29c24ed\allowbreak f7e9afdb487d\allowbreak f3764affd43c\allowbreak 51c7} formalizing general Gale--Ryser network flows) characterize $(0,1)$-matrices with prescribed row and column sums; for uniform row sums $(k, \dots, k)$, conjugate majorization collapses to $0 \le a_j \le n$ and $\sum a_j = nk$. Likewise, Ram\'irez Alfons\'in~\cite{RamirezAlfonsin2005} treats numerical semigroups, and Mubayi, Will, and West~\cite{MubayiWillWest2001} characterize degree imbalances (defined there as outdegree minus indegree, whereas our $(\text{bottom}, \text{top})$ ballot arcs use indegree minus outdegree) of simple digraphs while noting unrestricted-arc routing. Literature and formalization searches archived in \texttt{verify/\allowbreak prior-art-\allowbreak search-log.json} ($261$ logged requests across December~12--13, 2026: $12$ cached baseline requests on December~12 and $249$ live requests on December~13, including $26$ rate-limited responses) checked $19$ search queries plus metadata/entry fetches on the Palomar Formalization Registry API (rev.~2642, $2{,}691$ entries / $1{,}994$ projects, returning $9$ raw hits for \texttt{Kelly} and $1$ for \texttt{Gale Ryser}, with $0$ relevant target matches after screening aside from independent \texttt{PALOMAR-2026-11-06-000015-v1}), \texttt{mathlib4} at commit \texttt{fc4f59e577fe\allowbreak b1a4956671bc\allowbreak 04ac18aaaf8c\allowbreak d842}, a repository tree scan of \texttt{Social\allowbreak Choice\allowbreak Lean}, issue/PR and code searches on \texttt{formal-\allowbreak conjectures}, issue/PR searches and rate-limited code searches on \texttt{open-\allowbreak math-\allowbreak agents} and \texttt{conjectures-\allowbreak contribution}, \texttt{hexagon\allowbreak math.org/\allowbreak sitemap/\allowbreak 2612-0.xml}, arXiv, Crossref, DataCite, Zenodo, Semantic Scholar, OpenAlex, DBLP, OSF, and MathOverflow; beyond the closest works and two boundary overlaps ($k = 1$ $[1, m - 1]$ in~\cite[Section~2]{Kelly2017} and $m = 3, n \ge 2$ Borda shift in~\cite[Theorems~1--2]{KellyQi2016} and~\cite[Corollary~1]{KarpovKarabekyan2026}) credited above, no prior characterization of these fixed-electorate full weak-order ranges and thresholds was found, while coverage is incomplete and priority is undetermined.
+
+\section{Conclusion and Open Problems}\label{sec:conclusion}
+
+Whereas for $n \ge 2$ Borda's fixed-$n$ weak-order range is governed purely by parity and stabilizes at $n \in \{2, 3\}$, non-Borda two-valued and balanced three-valued positional rules exhibit finite-electorate capacity and Frobenius obstructions requiring $\Theta\bigl(m^2 / \min(k, m - k)\bigr)$ voters under $k$-approval---ranging from linear minima $m - 1$ (strict) and $2(m - 1)$ (universal) at half-approval $k = m/2$ to $\Theta(m^2)$ for fixed $k$ such as plurality or veto---and $\Theta(m^2)$ voters under $(0, 1, \dots, 1, 2)$ ($m \ge 4$). Three natural follow-up questions remain:
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Unbalanced three-valued and $r$-valued ($r \ge 4$) monotone positional rules:} Characterize the exact fixed-$n$ weak-order range for unbalanced three-valued weights $(0, a, b)$ ($2a \ne b$) and rules with four or more distinct weights.
+  \item \emph{Closed-form even-$m$ universal threshold for $(0, 1, \dots, 1, 2)$ (left unanswered by this work):} Table~\ref{tab:3val} shows $n_{\mathrm{univ}}(m) = \lfloor m^2/4 \rfloor$ for odd $m \in \{3, 5, 7, 9\}$, whereas $n_{\mathrm{univ}}(4) = 3 < 4$, $n_{\mathrm{univ}}(6) = 6 < 9$, and $n_{\mathrm{univ}}(8) = 15 < 16$; determine a closed-form formula for $n_{\mathrm{univ}}(2q)$ across all $q \ge 2$.
+  \item \emph{Exact Frobenius threshold $N_0(m, k, L)$ for $2 \le k \le m - 2$:} Determine the largest failing electorate $n$ satisfying $\gcd(L) \mid nk$ when both lower and upper score bounds $0 \le c_r \le n$ interact.
+\end{enumerate}
+
+\section*{Acknowledgements}
+
+The author thanks the maintainers of Lean~4 and Mathlib for the formal verification infrastructure supporting this work.
+
+\section{Disclosure of AI Assistance}\label{sec:ai}
+
+Google Antigravity (model \texttt{gemini-4-carbon}, Google DeepMind, via T3 Code) carried out candidate screening, mathematical proof construction, Lean~4 formalization, exact-integer Python verification scripts, and manuscript drafting under the direction of Lucas Daniel Flowers, while an independent Google Antigravity worker (\texttt{gemini-4-neon}) conducted a second-model prior-art and classical-literature audit. OpenAI Codex CLI (model \texttt{gpt-6.2-sol}, OpenAI) performed read-only pre-submission AI editorial review of the assembled repository package. No AI system is listed as an author, and the human author takes full responsibility for all mathematical and formal content.
+
+\section*{Code and Data Availability}
+
+This manuscript is co-released in the same repository snapshot alongside the Lean~4 formalization (\texttt{Challenge.lean} and \texttt{Solution.lean}), \texttt{comparator.json}, \texttt{formalization.yaml}, and \texttt{verify/verify\_scoring\_range.py} (with \texttt{verify/prior-art-search-log.json}), staged for public GitHub publication at the exact submitted commit SHA in \url{https://github.com/lflowers01/karpov-karabekyan-scoring-range} prior to Palomar intake.
+
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{ApprovalCompat2026}
+Anonymous,
+\emph{Recovering approval winners from ranked ballots: best--worst voting and the approval-compatibility questions of Terzopoulou, Lang and Zwicker},
+unrefereed Zenodo preprint, version~0.1.0 (Nov.~26, 2026).
+\href{https://doi.org/10.5281/zenodo.24547593}{doi:10.5281/zenodo.24547593}
+
+\bibitem{Boehmer2026}
+N.~Boehmer, R.~Bredereck, and D.~Peters,
+\emph{Rank aggregation using scoring rules},
+Theory and Decision \textbf{100} (2026), no.~1, 95--156.
+\href{https://doi.org/10.1007/s11238-025-10120-5}{doi:10.1007/s11238-025-10120-5}
+
+\bibitem{Brualdi2006}
+R.~A.~Brualdi,
+\emph{Combinatorial Matrix Classes},
+Encyclopedia of Mathematics and its Applications, vol.~108, Cambridge University Press, Cambridge, 2006.
+\href{https://doi.org/10.1017/cbo9780511721182}{doi:10.1017/cbo9780511721182}
+
+\bibitem{Debord1987}
+B.~Debord,
+\emph{Caract\'erisation des matrices des pr\'ef\'erences nettes et m\'ethodes d'agr\'egation associ\'ees},
+Math\'ematiques et Sciences Humaines \textbf{97} (1987), 5--17.
+\url{https://www.numdam.org/item/MSH_1987__97__5_0/}
+
+\bibitem{DeSantisSpizzichino2023}
+E.~De~Santis and F.~Spizzichino,
+\emph{Construction of voting situations concordant with ranking patterns},
+Decisions Econ. Finance \textbf{46} (2023), no.~1, 129--156.
+\href{https://doi.org/10.1007/s10203-023-00393-2}{doi:10.1007/s10203-023-00393-2}
+
+\bibitem{Fishburn1981}
+P.~C.~Fishburn,
+\emph{Inverted orders for monotone scoring rules},
+Discrete Appl. Math. \textbf{3} (1981), no.~1, 27--36.
+\href{https://doi.org/10.1016/0166-218X(81)90025-1}{doi:10.1016/0166-218X(81)90025-1}
+
+\bibitem{Gale1957}
+D.~Gale,
+\emph{A theorem on flows in networks},
+Pacific J. Math. \textbf{7} (1957), no.~2, 1073--1082.
+\href{https://doi.org/10.2140/pjm.1957.7.1073}{doi:10.2140/pjm.1957.7.1073}
+
+\bibitem{GarciaLapresta2010}
+J.~L.~Garc\'ia-Lapresta, A.~A.~J.~Marley, and M.~Mart\'inez-Panero,
+\emph{Characterizing best--worst voting systems in the scoring context},
+Soc. Choice Welf. \textbf{34} (2010), no.~3, 487--496.
+\href{https://doi.org/10.1007/s00355-009-0417-1}{doi:10.1007/s00355-009-0417-1}
+
+\bibitem{KarpovKarabekyan2026}
+A.~Karpov and D.~Karabekyan,
+\emph{A proof of the Kelly--Qi conjecture on the range of Borda's rule},
+preprint (Dec.~9, 2026), \href{https://arxiv.org/abs/2612.15764v1}{arXiv:2612.15764v1}.
+\href{https://doi.org/10.48550/arXiv.2612.15764}{doi:10.48550/arXiv.2612.15764}
+
+\bibitem{Kelly2017}
+J.~S.~Kelly,
+\emph{Range results for some social choice correspondences},
+preprint (Dec.~2017), \href{https://arxiv.org/abs/1712.09629v1}{arXiv:1712.09629v1}.
+\href{https://doi.org/10.48550/arXiv.1712.09629}{doi:10.48550/arXiv.1712.09629}
+
+\bibitem{KellyQi2015}
+J.~S.~Kelly and S.~Qi,
+\emph{A class of orderings in the range of Borda's rule},
+preprint (July~2015), \href{https://arxiv.org/abs/1507.03520v1}{arXiv:1507.03520v1}.
+\href{https://doi.org/10.48550/arXiv.1507.03520}{doi:10.48550/arXiv.1507.03520}
+
+\bibitem{KellyQi2016}
+J.~S.~Kelly and S.~Qi,
+\emph{A conjecture on the construction of orderings by Borda's rule},
+Soc. Choice Welf. \textbf{47} (2016), no.~1, 113--125.
+\href{https://doi.org/10.1007/s00355-015-0948-6}{doi:10.1007/s00355-015-0948-6}
+
+\bibitem{KellyQi2019}
+J.~S.~Kelly and S.~Qi,
+\emph{Balancedness of social choice correspondences},
+Math. Social Sci. \textbf{102} (2019), 59--67.
+\href{https://doi.org/10.1016/j.mathsocsci.2019.08.003}{doi:10.1016/j.mathsocsci.2019.08.003}
+
+\bibitem{Mathlib2020}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, New York (2020), 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}
+
+\bibitem{McGarvey1953}
+D.~C.~McGarvey,
+\emph{A theorem on the construction of voting paradoxes},
+Econometrica \textbf{21} (1953), no.~4, 608--610.
+\href{https://doi.org/10.2307/1907926}{doi:10.2307/1907926}
+
+\bibitem{MubayiWillWest2001}
+D.~Mubayi, T.~G.~Will, and D.~B.~West,
+\emph{Realizing degree imbalances in directed graphs},
+Discrete Math. \textbf{239} (2001), no.~1--3, 147--153.
+\href{https://doi.org/10.1016/S0012-365X(01)00048-6}{doi:10.1016/S0012-365X(01)00048-6}
+
+\bibitem{RamirezAlfonsin2005}
+J.~L.~Ram\'irez Alfons\'in,
+\emph{The Diophantine Frobenius Problem},
+Oxford Lecture Series in Mathematics and Its Applications, vol.~30, Oxford University Press, Oxford, 2005.
+\href{https://doi.org/10.1093/acprof:oso/9780198568209.001.0001}{doi:10.1093/acprof:oso/9780198568209.001.0001}
+
+\bibitem{Ryser1957}
+H.~J.~Ryser,
+\emph{Combinatorial properties of matrices of zeros and ones},
+Canad. J. Math. \textbf{9} (1957), 371--377.
+\href{https://doi.org/10.4153/cjm-1957-044-3}{doi:10.4153/cjm-1957-044-3}
+
+\bibitem{Saari1989}
+D.~G.~Saari,
+\emph{A dictionary for voting paradoxes},
+J. Econom. Theory \textbf{48} (1989), no.~2, 443--475.
+\href{https://doi.org/10.1016/0022-0531(89)90037-9}{doi:10.1016/0022-0531(89)90037-9}
+
+\bibitem{Saari2000}
+D.~G.~Saari,
+\emph{Mathematical structure of voting paradoxes: I. Pairwise votes},
+Econom. Theory \textbf{15} (2000), no.~1, 1--53.
+\href{https://doi.org/10.1007/s001990050001}{doi:10.1007/s001990050001}
+
+\bibitem{Stearns1959}
+R.~Stearns,
+\emph{The voting problem},
+Amer. Math. Monthly \textbf{66} (1959), no.~9, 761--763.
+\href{https://doi.org/10.1080/00029890.1959.11989405}{doi:10.1080/00029890.1959.11989405}
+
+\bibitem{Terzopoulou2026}
+Z.~Terzopoulou, J.~Lang, and W.~S.~Zwicker,
+\emph{Approval compatible voting rules},
+Soc. Choice Welf. \textbf{66} (2026), 1--26.
+\href{https://doi.org/10.1007/s00355-025-01588-9}{doi:10.1007/s00355-025-01588-9}
+
+\bibitem{Young1974}
+H.~P.~Young,
+\emph{An axiomatization of Borda's rule},
+J. Econom. Theory \textbf{9} (1974), no.~1, 43--52.
+\href{https://doi.org/10.1016/0022-0531(74)90073-8}{doi:10.1016/0022-0531(74)90073-8}
+
+\bibitem{Young1975}
+H.~P.~Young,
+\emph{Social choice scoring functions},
+SIAM J. Appl. Math. \textbf{28} (1975), no.~4, 824--838.
+\href{https://doi.org/10.1137/0128067}{doi:10.1137/0128067}
+
+\end{thebibliography}
+
+\end{document}

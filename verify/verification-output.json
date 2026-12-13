@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "failing_controls_passed": true,
+  "two_valued_dp_triples_verified": 126,
+  "two_valued_compositions_verified": 3852,
+  "two_valued_ballot_profiles_verified": 989,
+  "reversal_duality_triples_verified": 126,
+  "strict_order_threshold_cases_verified": 2640,
+  "universal_electorate_cases_verified": 2352,
+  "plurality_frobenius_last_fail_m3_to_8": {
+    "m=3": 3,
+    "m=4": 8,
+    "m=5": 15,
+    "m=6": 24,
+    "m=7": 35,
+    "m=8": 48
+  },
+  "parity_refutation_parameter_pairs_verified": 104,
+  "parity_refutation_even_and_odd_witness_pairs_verified": 208,
+  "range_nonmonotonicity_step1_pairs_verified": 104,
+  "range_nonmonotonicity_step2_pairs_verified": 98,
+  "three_valued_dp_checks_verified": 328,
+  "three_valued_ballot_profiles_verified": 191,
+  "three_valued_thresholds_m3_to_9": [
+    {
+      "m": 3,
+      "strict_min_n": 1,
+      "universal_min_n": 2,
+      "m_sq_div_4_bound": 2
+    },
+    {
+      "m": 4,
+      "strict_min_n": 3,
+      "universal_min_n": 3,
+      "m_sq_div_4_bound": 4
+    },
+    {
+      "m": 5,
+      "strict_min_n": 3,
+      "universal_min_n": 6,
+      "m_sq_div_4_bound": 6
+    },
+    {
+      "m": 6,
+      "strict_min_n": 6,
+      "universal_min_n": 6,
+      "m_sq_div_4_bound": 9
+    },
+    {
+      "m": 7,
+      "strict_min_n": 6,
+      "universal_min_n": 12,
+      "m_sq_div_4_bound": 12
+    },
+    {
+      "m": 8,
+      "strict_min_n": 10,
+      "universal_min_n": 15,
+      "m_sq_div_4_bound": 16
+    },
+    {
+      "m": 9,
+      "strict_min_n": 10,
+      "universal_min_n": 20,
+      "m_sq_div_4_bound": 20
+    }
+  ],
+  "general_positional_rules_verified": 4,
+  "elapsed_sec": 5.914
+}

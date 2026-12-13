@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ScoringRange.kApproval_attainable_iff",
+    "ScoringRange.twoValued_attainable_iff",
+    "ScoringRange.kApproval_duality_iff",
+    "ScoringRange.kApproval_parity_refutation_even",
+    "ScoringRange.kApproval_parity_refutation_odd",
+    "ScoringRange.kApproval_strictOrder_iff",
+    "ScoringRange.kApproval_twoLevel_one_pred_iff",
+    "ScoringRange.kApproval_universal_electorate_iff",
+    "ScoringRange.kApproval_gcd_complete_eventually",
+    "ScoringRange.pluralityWithVeto_attainable_one_iff",
+    "ScoringRange.pluralityWithVeto_attainable_iff",
+    "ScoringRange.pluralityWithVeto_strictOrder_iff",
+    "ScoringRange.positional_strictOrder_int_lower_bound",
+    "ScoringRange.positional_strictOrder_support_lower_bound"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

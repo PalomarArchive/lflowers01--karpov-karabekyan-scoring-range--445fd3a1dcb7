@@ -122,7 +122,7 @@ def HasWeakOrderPattern {m : ℕ} (score : Fin m → ℤ) (L : List ℕ) : Prop 
   ∃ (X : Fin L.length → Finset (Fin m)) (c : Fin L.length → ℤ),
     (∀ i j : Fin L.length, i ≠ j → Disjoint (X i) (X j)) ∧
     (∀ x : Fin m, ∃ i : Fin L.length, x ∈ X i) ∧
-    (∀ i : Fin L.length, 0 < L[i.val] ∧ (X i).card = L[i.val]) ∧
+    (∀ i : Fin L.length, 0 < L[i.val]'i.isLt ∧ (X i).card = L[i.val]'i.isLt) ∧
     StrictMono c ∧
     (∀ i : Fin L.length, ∀ x ∈ X i, score x = c i)
 
@@ -138,12 +138,12 @@ integers `0 ≤ c₀ < ... < c_{T-1} ≤ n` with `∑ m_i c_i = n k`. -/
 theorem kApproval_attainable_iff {n m k : ℕ}
     (hn : 1 ≤ n) (hk : 1 ≤ k) (hkm : k < m) (L : List ℕ) :
     IsAttainablePattern n m (kApprovalWeight m k) L ↔
-      (∀ i : Fin L.length, 0 < L[i.val]) ∧
+      (∀ i : Fin L.length, 0 < L[i.val]'i.isLt) ∧
       L.sum = m ∧
       ∃ c : Fin L.length → ℕ,
         StrictMono c ∧
         (∀ i : Fin L.length, c i ≤ n) ∧
-        (∑ i : Fin L.length, L[i.val] * c i) = n * k := by
+        (∑ i : Fin L.length, L[i.val]'i.isLt * c i) = n * k := by
   sorry
 
 /-- **Positive-affine invariance for two-valued positional scoring rules:** any two-valued
@@ -211,7 +211,7 @@ labeled weak orders at `m = 3`) under `k`-approval if and only if `m ∣ n * k` 
 `m * (m - 1) ≤ n * min k (m - k)`. -/
 theorem kApproval_universal_electorate_iff {n m k : ℕ}
     (hn : 1 ≤ n) (hk : 1 ≤ k) (hkm : k < m) :
-    (∀ L : List ℕ, (∀ i : Fin L.length, 0 < L[i.val]) → L.sum = m →
+    (∀ L : List ℕ, (∀ i : Fin L.length, 0 < L[i.val]'i.isLt) → L.sum = m →
       IsAttainablePattern n m (kApprovalWeight m k) L) ↔
       m ∣ n * k ∧ m * (m - 1) ≤ n * min k (m - k) := by
   sorry
@@ -222,7 +222,7 @@ attainable under `k`-approval if and only if `gcd(L) ∣ n * k`. -/
 theorem kApproval_gcd_complete_eventually {m k : ℕ}
     (hk : 1 ≤ k) (hkm : k < m) :
     ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ L : List ℕ,
-      (∀ i : Fin L.length, 0 < L[i.val]) → L.sum = m →
+      (∀ i : Fin L.length, 0 < L[i.val]'i.isLt) → L.sum = m →
         (IsAttainablePattern n m (kApprovalWeight m k) L ↔
           List.foldr Nat.gcd 0 L ∣ n * k) := by
   sorry
@@ -244,13 +244,13 @@ strictly increasing integers `-n ≤ c₀ < ... < c_{T-1} ≤ n` with `∑ m_i c
 theorem pluralityWithVeto_attainable_iff {n m : ℕ}
     (hn : 2 ≤ n) (hm : 3 ≤ m) (L : List ℕ) :
     IsAttainablePattern n m (pluralityWithVetoWeight m) L ↔
-      (∀ i : Fin L.length, 0 < L[i.val]) ∧
+      (∀ i : Fin L.length, 0 < L[i.val]'i.isLt) ∧
       L.sum = m ∧
       ∃ c : Fin L.length → ℤ,
         StrictMono c ∧
         (∀ i : Fin L.length, -(n : ℤ) ≤ c i ∧ c i ≤ (n : ℤ)) ∧
-        (∑ i : Fin L.length, (L[i.val] : ℤ) * c i) = 0 ∧
-        (∑ i : Fin L.length, (L[i.val] : ℤ) * max (c i) 0) ≤ (n : ℤ) := by
+        (∑ i : Fin L.length, (L[i.val]'i.isLt : ℤ) * c i) = 0 ∧
+        (∑ i : Fin L.length, (L[i.val]'i.isLt : ℤ) * max (c i) 0) ≤ (n : ℤ) := by
   sorry
 
 /-- **Exact strict-order voter threshold for the balanced three-valued rule (`n ≥ 1, m ≥ 3`):**
